@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, Users, Check } from 'lucide-react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -33,6 +34,11 @@ const multiMonthOffers = [
       { period: '12 Luni', total: 2999, monthly: 249 },
     ],
   },
+];
+
+const groupClassPlans = [
+  { label: '8 ședințe / lună', price: 259 },
+  { label: '12 ședințe / lună', price: 279 },
 ];
 
 const studentBenefits = [
@@ -122,14 +128,18 @@ export default function PricingSection() {
               <motion.div variants={itemVariants} className="bg-surface border border-white/10 rounded-2xl p-5">
                 <p className="text-xs font-black uppercase tracking-widest text-gold/70 mb-3">Clase de Grup</p>
                 <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted text-sm">12 ședințe / lună</span>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-2xl font-black text-white">279</span>
-                      <span className="text-muted text-xs">RON</span>
-                    </div>
-                  </div>
-                  <div className="h-px bg-white/8" />
+                  {groupClassPlans.map((plan) => (
+                    <Fragment key={plan.label}>
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted text-sm">{plan.label}</span>
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-2xl font-black text-white">{plan.price}</span>
+                          <span className="text-muted text-xs">RON</span>
+                        </div>
+                      </div>
+                      <div className="h-px bg-white/8" />
+                    </Fragment>
+                  ))}
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-white text-sm font-semibold">Full Access</p>
