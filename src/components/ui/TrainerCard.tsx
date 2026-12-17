@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { RotateCcw } from 'lucide-react';
 import type { Trainer } from '../../types';
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -20,97 +21,99 @@ function FacebookIcon({ className }: { className?: string }) {
 
 interface TrainerCardProps {
   trainer: Trainer;
-  index: number;
 }
 
-export default function TrainerCard({ trainer, index }: TrainerCardProps) {
-  const [flipped, setFlipped] = useState(false);
-
-  const handleClick = () => {
-    if (window.matchMedia('(hover: none)').matches) {
-      setFlipped((v) => !v);
-    }
-  };
+export default function TrainerCard({ trainer }: TrainerCardProps) {
+  const [showBio, setShowBio] = useState(false);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="relative h-[23rem] sm:h-80 cursor-pointer"
-      style={{ perspective: 1000 }}
-      onHoverStart={() => setFlipped(true)}
-      onHoverEnd={() => setFlipped(false)}
-      onClick={handleClick}
-    >
-      <motion.div
-        className="relative w-full h-full"
-        animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={{ duration: 0.5, ease: 'easeInOut' }}
-        style={{ transformStyle: 'preserve-3d' }}
-      >
-        {/* Front */}
-        <div
-          className="absolute inset-0 rounded-xl overflow-hidden"
-          style={{ backfaceVisibility: 'hidden' }}
-        >
+    <article className="bg-surface-2 rounded-2xl overflow-hidden border border-white/10 flex flex-col w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+      {!showBio ? (
+        <div className="relative h-80 overflow-hidden">
           <img
             src={trainer.avatar}
-            alt={trainer.name}
-            className="w-full h-full object-cover"
+            alt={`${trainer.name} — ${trainer.specialty}`}
+            width={400}
+            height={480}
+            loading="lazy"
+            className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-5">
-            <h3 className="text-white font-bold text-lg">{trainer.name}</h3>
-            <p className="text-gold text-sm font-medium">{trainer.specialty}</p>
+            <h3 className="text-white font-bold text-xl">{trainer.name}</h3>
+            <p className="text-gold text-sm font-semibold mt-0.5">{trainer.specialty}</p>
+            <button
+              type="button"
+              onClick={() => setShowBio(true)}
+              aria-expanded={showBio}
+              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-gold transition-colors"
+            >
+              <span>Vezi specializări & bio</span>
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
           </div>
         </div>
+      ) : (
+        <div className="h-80 p-6 flex flex-col justify-between bg-surface-2">
+          <div>
+            <div className="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <h3 className="text-white font-bold text-xl">{trainer.name}</h3>
+                <p className="text-gold text-sm font-semibold">{trainer.specialty}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowBio(false)}
+                aria-label={`Înapoi la fotografia lui ${trainer.name}`}
+                className="text-white/75 hover:text-gold text-xs font-semibold shrink-0 py-1 px-2 rounded border border-white/15"
+              >
+                Foto
+              </button>
+            </div>
+            <p className="text-white/80 text-sm leading-relaxed mt-3">{trainer.bio}</p>
+          </div>
 
-        {/* Back */}
-        <div
-          className="absolute inset-0 bg-surface-2 rounded-xl p-6 flex flex-col justify-between"
-          style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-        >
-          <div>
-            <h3 className="text-white font-bold text-lg mb-1">{trainer.name}</h3>
-            <p className="text-gold text-sm font-medium mb-3">{trainer.specialty}</p>
-            <p className="text-muted text-sm leading-relaxed">{trainer.bio}</p>
-          </div>
-          <div>
-            <div className="flex flex-wrap gap-1 mb-4">
-              {trainer.certifications.map((cert) => (
-                <span
-                  key={cert}
-                  className="text-xs bg-gold/10 text-gold border border-gold/30 px-2 py-0.5 rounded-full"
+          <div className="pt-4 border-t border-white/10 space-y-3">
+            <p className="text-xs text-white/70">
+              {trainer.certifications.join(' · ')}
+            </p>
+            <div className="flex items-center justify-between gap-3">
+              {trainer.id === 'ionut-cocos' && (
+                <Link
+                  to="/antrenament-personal-kinetoterapie"
+                  className="text-gold text-xs font-bold hover:underline"
                 >
-                  {cert}
-                </span>
-              ))}
-            </div>
-            <div className="flex gap-3">
-              {trainer.socials.instagram && (
-                <a
-                  href={trainer.socials.instagram}
-                  className="text-muted hover:text-gold transition-colors"
-                  aria-label="Instagram"
-                >
-                  <InstagramIcon className="w-5 h-5" />
-                </a>
+                  Antrenament 1-la-1 & Kineto →
+                </Link>
               )}
-              {trainer.socials.facebook && (
-                <a
-                  href={trainer.socials.facebook}
-                  className="text-muted hover:text-gold transition-colors"
-                  aria-label="Facebook"
-                >
-                  <FacebookIcon className="w-5 h-5" />
-                </a>
-              )}
+              <div className="flex gap-3 ml-auto">
+                {trainer.socials.instagram && (
+                  <a
+                    href={trainer.socials.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/75 hover:text-gold transition-colors"
+                    aria-label={`Instagram ${trainer.name}`}
+                  >
+                    <InstagramIcon className="w-5 h-5" />
+                  </a>
+                )}
+                {trainer.socials.facebook && (
+                  <a
+                    href={trainer.socials.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/75 hover:text-gold transition-colors"
+                    aria-label={`Facebook ${trainer.name}`}
+                  >
+                    <FacebookIcon className="w-5 h-5" />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      )}
+    </article>
   );
 }

@@ -6,6 +6,11 @@ export interface GymClass {
   image: string;
   description: string;
   category: string;
+  duration: string;
+  focus: string[];
+  benefits: string[];
+  whatToBring: string[];
+  suitableFor: string;
 }
 
 export interface Trainer {
@@ -18,22 +23,11 @@ export interface Trainer {
   socials: { instagram?: string; facebook?: string };
 }
 
-export interface Testimonial {
+export interface ReviewHighlight {
   id: string;
-  name: string;
-  role: string;
-  text: string;
-  rating: number;
-  avatar: string;
-}
-
-export interface PricingPlan {
-  id: string;
-  name: string;
-  monthlyPrice: number;
-  features: string[];
-  highlighted: boolean;
-  badge?: string;
+  title: string;
+  summary: string;
+  tag: string;
 }
 
 export interface NavItem {

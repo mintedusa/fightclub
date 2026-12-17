@@ -4,26 +4,27 @@ export type ScheduleCategory = 'Lupte' | 'Cardio' | 'Funcțional' | 'Wellness';
 
 export interface ScheduleClass {
   id: string;
+  classSlug: string;
   title: string;
   category: ScheduleCategory;
 }
 
 export const scheduleClasses: ScheduleClass[] = [
-  { id: 'mortal-kombat-int',    title: 'Mortal Kombat',    category: 'Cardio'     },
-  { id: 'mortal-kombat-av',     title: 'Mortal Kombat',    category: 'Cardio'     },
-  { id: 'body-kombat-inc',      title: 'Body Kombat',      category: 'Cardio'     },
-  { id: 'full-body',            title: 'Full Body',        category: 'Funcțional' },
-  { id: 'bosu-int',             title: 'Bosu',             category: 'Funcțional' },
-  { id: 'bosu-av',              title: 'Bosu',             category: 'Funcțional' },
-  { id: 'tabata-inc',           title: 'Tabata',           category: 'Cardio'     },
-  { id: 'functional-step-av',   title: 'Functional Step',  category: 'Funcțional' },
-  { id: 'pilates',              title: 'Pilates',          category: 'Wellness'   },
-  { id: 'body-pump-int',        title: 'Body Pump',        category: 'Funcțional' },
-  { id: 'superfit-av',          title: 'SuperFit',         category: 'Cardio'     },
-  { id: 'superfit-inc',         title: 'SuperFit',         category: 'Cardio'     },
-  { id: 'superfit-int',         title: 'SuperFit',         category: 'Cardio'     },
-  { id: 'surpriza-av',          title: 'Surpriză',         category: 'Cardio'     },
-  { id: 'aerobic-stretching',   title: 'Aerobic Stretching', category: 'Wellness' },
+  { id: 'mortal-kombat-int',  classSlug: 'mortal-kombat',      title: 'Mortal Kombat',      category: 'Cardio'     },
+  { id: 'mortal-kombat-av',   classSlug: 'mortal-kombat',      title: 'Mortal Kombat',      category: 'Cardio'     },
+  { id: 'body-kombat-inc',    classSlug: 'body-kombat',        title: 'Body Kombat',        category: 'Cardio'     },
+  { id: 'full-body',          classSlug: 'full-body',          title: 'Full Body',          category: 'Funcțional' },
+  { id: 'bosu-int',           classSlug: 'bosu',               title: 'Bosu',               category: 'Funcțional' },
+  { id: 'bosu-av',            classSlug: 'bosu',               title: 'Bosu',               category: 'Funcțional' },
+  { id: 'tabata-inc',         classSlug: 'tabata',             title: 'Tabata',             category: 'Cardio'     },
+  { id: 'functional-step-av', classSlug: 'functional-step',    title: 'Functional Step',    category: 'Funcțional' },
+  { id: 'pilates',            classSlug: 'pilates',            title: 'Pilates',            category: 'Wellness'   },
+  { id: 'body-pump-int',      classSlug: 'body-pump',          title: 'Body Pump',          category: 'Funcțional' },
+  { id: 'superfit-av',        classSlug: 'superfit',           title: 'SuperFit',           category: 'Cardio'     },
+  { id: 'superfit-inc',       classSlug: 'superfit',           title: 'SuperFit',           category: 'Cardio'     },
+  { id: 'superfit-int',       classSlug: 'superfit',           title: 'SuperFit',           category: 'Cardio'     },
+  { id: 'surpriza-av',        classSlug: 'surpriza',           title: 'Surpriză',           category: 'Cardio'     },
+  { id: 'aerobic-stretching', classSlug: 'aerobic-stretching', title: 'Aerobic Stretching', category: 'Wellness'   },
 ];
 
 export const scheduleEntries: ScheduleEntry[] = [

@@ -6,9 +6,74 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://fightclubgalati.ro/experience</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/preturi</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://fightclubgalati.ro/clase</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/mortal-kombat</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/body-kombat</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/full-body</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/bosu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/tabata</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/functional-step</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/pilates</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/body-pump</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/superfit</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/surpriza</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/clase/aerobic-stretching</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://fightclubgalati.ro/orar</loc>
@@ -21,9 +86,49 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://fightclubgalati.ro/preturi</loc>
+    <loc>https://fightclubgalati.ro/antrenament-personal-kinetoterapie</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/ghid</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/ghid/cum-alegi-sala-fitness-galati</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/ghid/prima-clasa-de-grup-incepatori-1630</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/ghid/mortal-kombat-vs-body-kombat-vs-tabata</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/ghid/pilates-stretching-pentru-dureri-spate-birou</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/ghid/body-pump-bosu-sau-full-body-tonifiere</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/ghid/5-greseli-la-inceput-de-sala-kinetoterapeut</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fightclubgalati.ro/intrebari-frecvente</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://fightclubgalati.ro/galerie</loc>
@@ -33,11 +138,6 @@
   <url>
     <loc>https://fightclubgalati.ro/contact</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://fightclubgalati.ro/politica-confidentialitate</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.7</priority>
   </url>
 </urlset>

@@ -2,63 +2,79 @@ import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
-import { X, Home, Dumbbell, CalendarDays, Users, Tag, Film } from 'lucide-react';
-
+import {
+  X,
+  Home,
+  Dumbbell,
+  CalendarDays,
+  Users,
+  Tag,
+  Film,
+  BookOpen,
+  Star,
+} from 'lucide-react';
 import type { NavItem } from '../../types';
-import googleReviewsGraphic from '../../assets/google-reviews-graphic.png';
+import { CLUB_INFO } from '../../data/clubInfo';
+import { trackEvent } from '../../lib/analytics';
 
-const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJubJeyefetkARJMGodwLRjWQ';
-
-const navItems = [
-  { label: 'Acasă',    href: '/',         Icon: Home        },
-  { label: 'Clase',    href: '/clase',    Icon: Dumbbell    },
-  { label: 'Orar',     href: '/orar',     Icon: CalendarDays },
-  { label: 'Traineri', href: '/traineri', Icon: Users       },
-  { label: 'Prețuri',  href: '/preturi',  Icon: Tag         },
-  { label: 'Galerie',  href: '/galerie',  Icon: Film        },
+const mobileMenuItems = [
+  { label: 'Acasă', href: '/', Icon: Home },
+  { label: 'Clase', href: '/clase', Icon: Dumbbell },
+  { label: 'Orar', href: '/orar', Icon: CalendarDays },
+  { label: 'Traineri', href: '/traineri', Icon: Users },
+  { label: 'Prețuri', href: '/preturi', Icon: Tag },
+  { label: 'Ghid', href: '/ghid', Icon: BookOpen },
+  { label: 'Galerie', href: '/galerie', Icon: Film },
 ];
 
-const desktopNavItems: NavItem[] = navItems.map(({ label, href }) => ({ label, href }));
+const desktopNavItems: NavItem[] = [
+  { label: 'Acasă', href: '/' },
+  { label: 'Clase', href: '/clase' },
+  { label: 'Orar', href: '/orar' },
+  { label: 'Traineri', href: '/traineri' },
+  { label: 'Prețuri', href: '/preturi' },
+  { label: 'Ghid', href: '/ghid' },
+  { label: 'Galerie', href: '/galerie' },
+];
 
 function HamburgerIcon() {
   return (
-    <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
-      <line x1="0" y1="1"  x2="22" y2="1"  stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-      <line x1="4" y1="8"  x2="22" y2="8"  stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-      <line x1="8" y1="15" x2="22" y2="15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+    <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+      <line x1="0" y1="1" x2="22" y2="1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="4" y1="8" x2="22" y2="8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="8" y1="15" x2="22" y2="15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 16 },
   visible: (i: number) => ({
-    opacity: 1, y: 0,
-    transition: { delay: i * 0.06, duration: 0.3, ease: [0.25, 0.1, 0.25, 1] },
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.04, duration: 0.25, ease: [0.25, 0.1, 0.25, 1] },
   }),
 };
 
 const glassStyle: React.CSSProperties = {
-  background: 'linear-gradient(160deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.10) 100%)',
-  backdropFilter: 'blur(28px) saturate(200%) brightness(1.06)',
-  WebkitBackdropFilter: 'blur(28px) saturate(200%) brightness(1.06)',
-  border: '1px solid rgba(255,255,255,0.22)',
-  boxShadow: [
-    '0 12px 48px rgba(0,0,0,0.5)',
-    '0 2px 8px rgba(0,0,0,0.25)',
-    'inset 0 1.5px 0 rgba(255,255,255,0.32)',
-    'inset 0 -1px 0 rgba(0,0,0,0.15)',
-    'inset 1px 0 0 rgba(255,255,255,0.10)',
-    'inset -1px 0 0 rgba(255,255,255,0.10)',
-  ].join(', '),
+  background:
+    'linear-gradient(160deg, rgba(16, 24, 34, 0.82) 0%, rgba(10, 15, 22, 0.76) 100%)',
+  backdropFilter: 'blur(24px) saturate(180%)',
+  WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+  border: '1px solid rgba(255,255,255,0.18)',
+  boxShadow: '0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18)',
 };
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-
+  const [mounted, setMounted] = useState(false);
   const navigate = useNavigate();
   const [logoVisible, setLogoVisible] = useState(true);
   const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -74,6 +90,15 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const handleNav = (href: string) => {
     setMobileOpen(false);
     navigate(href);
@@ -81,51 +106,38 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-[300]">
-
-      {/* ── Desktop: Liquid Glass floating bar ── */}
-      <div className="hidden md:grid grid-cols-[auto_1fr_auto] items-center px-8 pt-5 max-w-7xl mx-auto gap-6">
-
-        {/* Logo — outside glass */}
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
+      {/* Desktop: Floating header bar */}
+      <div className="hidden md:grid grid-cols-[auto_1fr_auto] items-center px-6 lg:px-8 pt-4 max-w-7xl mx-auto gap-6">
+        <Link
+          to="/"
+          aria-label="FightClub Galați — Pagina principală"
+          className="flex items-center shrink-0 rounded-xl bg-dark/55 px-2.5 py-1 backdrop-blur-md border border-white/10"
         >
-          <Link to="/" className="flex items-center shrink-0">
-            <img src="/logo.png" alt="FightClub Galați" className="h-20 w-auto drop-shadow-lg" />
-          </Link>
-        </motion.div>
+          <img
+            src="/logo.png"
+            alt="FightClub Galați"
+            width={132}
+            height={68}
+            className="h-14 lg:h-16 w-auto"
+          />
+        </Link>
 
-        {/* Glass pill — only nav links */}
-        <motion.nav
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: 'easeOut', delay: 0.05 }}
-          className="flex items-center justify-center px-8 py-3 rounded-full relative overflow-hidden mx-auto"
+        <nav
+          aria-label="Navigare principală"
+          className="flex items-center justify-center px-7 py-3 rounded-full relative overflow-hidden mx-auto"
           style={glassStyle}
         >
-          {/* Specular shine strip across the top */}
-          <div
-            className="absolute inset-x-0 top-0 h-px"
-            style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.55) 40%, rgba(255,255,255,0.55) 60%, transparent 100%)' }}
-          />
-          {/* Subtle radial glow */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{ background: 'radial-gradient(ellipse 60% 80% at 50% -10%, rgba(255,255,255,0.08) 0%, transparent 70%)' }}
-          />
-
-          <ul className="relative flex items-center gap-8">
+          <ul className="relative flex items-center gap-6 lg:gap-7">
             {desktopNavItems.map((item) => (
               <li key={item.href}>
                 <NavLink
                   to={item.href}
                   end={item.href === '/'}
                   className={({ isActive }) =>
-                    `text-[15px] font-semibold tracking-wide transition-all duration-200 ${
+                    `text-[14px] lg:text-[15px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap ${
                       isActive
-                        ? 'text-gold drop-shadow-[0_0_8px_rgba(199,132,59,0.6)]'
-                        : 'text-white/75 hover:text-white'
+                        ? 'text-gold'
+                        : 'text-white/85 hover:text-white'
                     }`
                   }
                 >
@@ -134,186 +146,141 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-        </motion.nav>
+        </nav>
 
-        {/* CTA — outside glass */}
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}
+        <Link
+          to="/experience"
+          onClick={() => trackEvent('nav_experience_click', { location: 'header_desktop' })}
+          className="shrink-0 text-sm font-bold px-5 py-3 rounded-full transition-colors duration-200 bg-gold text-dark hover:bg-gold-dark whitespace-nowrap shadow-lg"
         >
-          <Link
-            to="/preturi"
-            className="shrink-0 text-sm font-bold px-6 py-3 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 block relative overflow-hidden tracking-wide"
-            style={{
-              background: 'linear-gradient(160deg, rgba(199,132,59,0.22) 0%, rgba(199,132,59,0.08) 50%, rgba(199,132,59,0.15) 100%)',
-              backdropFilter: 'blur(28px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(28px) saturate(180%)',
-              border: '1px solid rgba(199,132,59,0.45)',
-              boxShadow: '0 8px 32px rgba(199,132,59,0.2), inset 0 1.5px 0 rgba(255,220,150,0.35), inset 0 -1px 0 rgba(199,132,59,0.1)',
-              color: '#ffcb93',
-            }}
-          >
-            {/* shine strip */}
-            <span
-              className="pointer-events-none absolute inset-x-0 top-0 h-px"
-              style={{ background: 'linear-gradient(90deg, transparent, rgba(255,220,150,0.6), transparent)' }}
-            />
-            Abonamente
-          </Link>
-        </motion.div>
-
+          7 Zile — 59 RON
+        </Link>
       </div>
 
-      {/* ── Mobile: Two floating glass bubbles ── */}
+      {/* Mobile: Logo + Menu trigger */}
       <div className="md:hidden relative h-20 px-4">
-
-        {/* Logo — absolute stânga, dispare la scroll down */}
         <AnimatePresence>
           {(logoVisible || mobileOpen) && (
             <motion.div
               key="mobile-logo"
               className="absolute left-4 top-1/2 -translate-y-1/2"
-              initial={{ opacity: 0, x: -16 }}
+              initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -16 }}
-              transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+              exit={{ opacity: 0, x: -12 }}
+              transition={{ duration: 0.25 }}
             >
-              <Link to="/" onClick={() => setMobileOpen(false)} className="block">
-                <img src="/logo.png" alt="FightClub Galați" className="h-20 w-auto" />
+              <Link
+                to="/"
+                onClick={() => setMobileOpen(false)}
+                aria-label="FightClub Galați — Acasă"
+                className="block rounded-xl bg-dark/65 px-2 py-1 backdrop-blur-md border border-white/10"
+              >
+                <img
+                  src="/logo.png"
+                  alt="FightClub Galați"
+                  width={110}
+                  height={56}
+                  className="h-14 w-auto"
+                />
               </Link>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Menu bubble — absolute dreapta */}
-        <motion.button
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1], delay: 0.05 }}
+        <button
+          type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle menu"
-          className="absolute right-4 top-1/2 -translate-y-1/2 overflow-hidden rounded-full px-5 py-3.5 flex items-center gap-2.5 text-white"
+          aria-label={mobileOpen ? 'Închide meniul' : 'Deschide meniul'}
+          aria-expanded={mobileOpen}
+          className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full px-5 py-3 flex items-center gap-2.5 text-white min-h-[44px]"
           style={glassStyle}
         >
-          <div className="absolute inset-x-0 top-0 h-px"
-            style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)' }} />
-          <AnimatePresence mode="wait" initial={false}>
-            {mobileOpen ? (
-              <motion.span key="close" className="flex items-center gap-2"
-                initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}
-              >
-                <X className="w-5 h-5" />
-                <span className="text-xs font-bold tracking-widest uppercase">Închide</span>
-              </motion.span>
-            ) : (
-              <motion.span key="open" className="flex items-center gap-2.5"
-                initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}
-              >
-                <HamburgerIcon />
-                <span className="text-xs font-bold tracking-widest uppercase">Meniu</span>
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.button>
-
+          {mobileOpen ? (
+            <span className="flex items-center gap-2">
+              <X className="w-5 h-5" />
+              <span className="text-xs font-bold tracking-widest uppercase">Închide</span>
+            </span>
+          ) : (
+            <span className="flex items-center gap-2.5">
+              <HamburgerIcon />
+              <span className="text-xs font-bold tracking-widest uppercase">Meniu</span>
+            </span>
+          )}
+        </button>
       </div>
 
-      {/* Mobile full-screen liquid glass overlay */}
-      {createPortal(
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="fixed inset-0 z-[200] flex flex-col p-4 pt-28 gap-3"
-              style={{
-                background: 'rgba(0,1,1,0.78)',
-                backdropFilter: 'blur(72px) saturate(220%)',
-                WebkitBackdropFilter: 'blur(72px) saturate(220%)',
-              }}
-            >
-              {/* Nav cards — glass */}
-              <div className="grid grid-cols-3 gap-3">
-                {navItems.map(({ href, label, Icon }, i) => (
-                  <motion.button
-                    key={href}
-                    custom={i}
-                    variants={cardVariants}
-                    initial="hidden"
-                    animate="visible"
-                    onClick={() => handleNav(href)}
-                    className="aspect-square rounded-2xl p-5 text-left flex flex-col justify-between relative overflow-hidden active:scale-95 transition-transform"
-                    style={{
-                      background: 'linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.05) 100%)',
-                      backdropFilter: 'blur(20px)',
-                      WebkitBackdropFilter: 'blur(20px)',
-                      border: '1px solid rgba(255,255,255,0.16)',
-                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 16px rgba(0,0,0,0.3)',
-                    }}
-                  >
-                    <div className="absolute inset-x-0 top-0 h-px"
-                      style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)' }} />
-                    <Icon className="w-7 h-7 text-gold" strokeWidth={1.6} />
-                    <span className="text-white text-lg font-black">{label}</span>
-                  </motion.button>
-                ))}
-              </div>
-
-              {/* Glass panel — review CTA */}
-              <motion.a
-                href={GOOGLE_REVIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
+      {/* Mobile full-screen overlay menu */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {mobileOpen && (
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.3 }}
-                className="flex-1 rounded-2xl flex flex-col items-center justify-center gap-4 px-5 active:scale-95 transition-transform"
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22 }}
+                className="fixed inset-0 z-[200] flex flex-col p-4 pt-24 pb-6 gap-3 overflow-y-auto"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1)',
+                  background: 'rgba(4, 8, 14, 0.96)',
+                  backdropFilter: 'blur(24px)',
+                  WebkitBackdropFilter: 'blur(24px)',
                 }}
               >
-                <span className="text-white/70 text-xs font-bold uppercase tracking-widest text-center">
-                  Ești mulțumit de noi?
-                </span>
-                <img
-                  src={googleReviewsGraphic}
-                  alt="Lasă-ne o recenzie pe Google"
-                  className="w-full max-w-[240px] h-auto"
-                />
-              </motion.a>
+                <nav aria-label="Meniu mobil" className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {mobileMenuItems.map(({ href, label, Icon }, i) => (
+                    <motion.button
+                      key={href}
+                      type="button"
+                      custom={i}
+                      variants={cardVariants}
+                      initial="hidden"
+                      animate="visible"
+                      onClick={() => handleNav(href)}
+                      className="rounded-2xl p-4 text-left flex items-center gap-3 bg-surface border border-white/10 active:scale-[0.98] transition-transform"
+                    >
+                      <Icon className="w-5 h-5 text-gold shrink-0" strokeWidth={1.8} />
+                      <span className="text-white text-base font-bold">{label}</span>
+                    </motion.button>
+                  ))}
+                </nav>
 
-              {/* CTA */}
-              <motion.button
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.38, duration: 0.3 }}
-                onClick={() => handleNav('/contact')}
-                className="w-full text-center text-base font-black py-4 rounded-2xl tracking-wide relative overflow-hidden"
-                style={{
-                  background: 'linear-gradient(135deg, rgba(199,132,59,0.35) 0%, rgba(199,132,59,0.15) 100%)',
-                  backdropFilter: 'blur(20px)',
-                  WebkitBackdropFilter: 'blur(20px)',
-                  border: '1px solid rgba(199,132,59,0.5)',
-                  boxShadow: '0 4px 20px rgba(199,132,59,0.25), inset 0 1px 0 rgba(255,220,150,0.3)',
-                  color: '#ffcb93',
-                }}
-              >
-                <span className="absolute inset-x-0 top-0 h-px"
-                  style={{ background: 'linear-gradient(90deg, transparent, rgba(255,220,150,0.5), transparent)' }} />
-                Contact
-              </motion.button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      , document.body)}
+                <Link
+                  to="/experience"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full text-center text-base font-bold py-4 rounded-2xl bg-gold text-dark hover:bg-gold-dark transition-colors"
+                >
+                  Încearcă 7 Zile Experience — 59 RON
+                </Link>
+
+                <a
+                  href={CLUB_INFO.maps.reviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-2xl flex items-center justify-center gap-3 px-5 py-4 bg-surface border border-white/10 text-white hover:border-gold/40 transition-colors"
+                >
+                  <div className="flex items-center gap-1 text-gold" aria-hidden="true">
+                    <Star className="w-4 h-4 fill-gold" />
+                    <Star className="w-4 h-4 fill-gold" />
+                    <Star className="w-4 h-4 fill-gold" />
+                    <Star className="w-4 h-4 fill-gold" />
+                    <Star className="w-4 h-4 fill-gold" />
+                  </div>
+                  <span className="text-sm font-semibold">Lasă-ne o recenzie pe Google</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => handleNav('/contact')}
+                  className="w-full text-center text-base font-bold py-4 rounded-2xl border border-gold/40 text-gold bg-surface/60 hover:bg-surface transition-colors mt-auto"
+                >
+                  Contact & Hartă (Str. Saturn 34)
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </header>
   );
 }

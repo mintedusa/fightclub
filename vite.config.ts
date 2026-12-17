@@ -11,15 +11,16 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-react':     ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
-          // GSAP kept separate from framer-motion: framer-motion is used by
-          // eagerly-loaded chrome (navbar, footer), while GSAP is only needed
-          // by the hero, so bundling them together forced GSAP onto the
-          // critical path.
-          'vendor-animation': ['framer-motion', '@studio-freight/lenis'],
-          'vendor-gsap':      ['gsap'],
-          'vendor-ui':        ['lucide-react', 'react-hot-toast'],
+        manualChunks(id) {
+          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router') || id.includes('node_modules/react-helmet-async')) {
+            return 'vendor-react';
+          }
+          if (id.includes('node_modules/framer-motion') || id.includes('node_modules/@studio-freight/lenis')) {
+            return 'vendor-animation';
+          }
+          if (id.includes('node_modules/lucide-react') || id.includes('node_modules/react-hot-toast')) {
+            return 'vendor-ui';
+          }
         },
       },
     },

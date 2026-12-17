@@ -12,10 +12,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Primary SEO -->
-    <title>FightClub Galați — Sală de Fitness & Aerobic | Antrenamente pentru toți</title>
-    <meta name="description" content="FightClub Galați — sală de fitness și aerobic în inima orașului. Clase de Mortal Kombat, Body Pump, Pilates, Tabata și mai mult. Abonamente accesibile, instructori certificați." />
-    <meta name="keywords" content="sala fitness galati, aerobic galati, fightclub galati, antrenamente galati, body pump, pilates galati, abonament sala galati" />
+    <!-- Primary SEO (replaced per-route during static pre-rendering) -->
+    <!-- SEO_START -->
+    <title>FightClub Galați — Sală de Fitness & Aerobic | Strada Saturn 34</title>
+    <meta name="description" content="Sală de fitness și aerobic în Galați (Str. Saturn 34). Clase de Mortal Kombat, Body Pump, Pilates, Tabata, Bosu și SuperFit. 7 zile Experience la 59 lei, abonamente de la 149 lei/lună." />
     <meta name="author" content="FightClub Galați" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://fightclubgalati.ro/" />
@@ -23,8 +23,8 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://fightclubgalati.ro/" />
-    <meta property="og:title" content="FightClub Galați — Sală de Fitness & Aerobic" />
-    <meta property="og:description" content="Sală de fitness și aerobic în Galați. Clase de grup, instructori certificați, abonamente flexibile. Înscrie-te azi!" />
+    <meta property="og:title" content="FightClub Galați — Sală de Fitness & Aerobic | Strada Saturn 34" />
+    <meta property="og:description" content="Sală de fitness și aerobic în Galați cu aer purificat, acces inteligent și instructori dedicați. Încearcă 7 zile Experience la 59 lei!" />
     <meta property="og:image" content="https://fightclubgalati.ro/hero-poster.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="720" />
@@ -34,20 +34,31 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="FightClub Galați — Sală de Fitness & Aerobic" />
-    <meta name="twitter:description" content="Sală de fitness și aerobic în Galați. Clase de grup, instructori certificați, abonamente flexibile." />
+    <meta name="twitter:description" content="Sală de fitness și aerobic în Galați (Str. Saturn 34). Clase de grup, personal training & kinetoterapie." />
     <meta name="twitter:image" content="https://fightclubgalati.ro/hero-poster.jpg" />
+    <!-- SEO_END -->
 
     <!-- Theme -->
     <meta name="theme-color" content="#000101" />
 
-    <!-- Preload hero poster + navbar logo for fast LCP -->
-    <link rel="preload" as="image" href="/hero-poster.jpg" fetchpriority="high" />
+    <!-- Preload viewport-appropriate hero poster + navbar logo for fast LCP -->
+    <link rel="preload" as="image" href="/hero-poster.jpg" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/hero-mobile-poster.jpg" media="(max-width: 767px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/logo.png" fetchpriority="high" />
 
-    <!-- Google Analytics (deferred until interaction/idle to keep initial load light) -->
+    <!-- Google Analytics with Consent Mode v2 (deferred until interaction/idle) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: (function () {
+          try {
+            return localStorage.getItem('fc_cookie_consent') === 'accepted' ? 'granted' : 'denied';
+          } catch (e) {
+            return 'denied';
+          }
+        })()
+      });
       gtag('js', new Date());
       gtag('config', 'G-GTLJ29774X');
 
@@ -91,8 +102,10 @@
       "@context": "https://schema.org",
       "@type": "HealthClub",
       "name": "FightClub Galați",
-      "description": "Sală de fitness și aerobic în Galați cu clase de grup și antrenamente personalizate.",
+      "description": "Sală de fitness și aerobic în Galați cu clase de grup, personal training, kinetoterapie și sistem de aer purificat.",
       "url": "https://fightclubgalati.ro",
+      "telephone": "+40752960301",
+      "email": "contact@fightclubgalati.ro",
       "logo": "https://fightclubgalati.ro/android-chrome-512x512.png",
       "image": "https://fightclubgalati.ro/hero-poster.jpg",
       "address": {
@@ -107,22 +120,22 @@
         "latitude": 45.4216877,
         "longitude": 28.0284345
       },
-      "hasMap": "https://fightclubgalati.ro/contact",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Fight+club+Galati&query_place_id=ChIJubJeyefetkARJMGodwLRjWQ",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-          "opens": "08:00",
-          "closes": "21:00"
+          "opens": "06:00",
+          "closes": "22:00"
         },
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "Saturday",
+          "dayOfWeek": ["Saturday","Sunday"],
           "opens": "08:00",
-          "closes": "14:00"
+          "closes": "20:00"
         }
       ],
-      "priceRange": "40-2999 RON",
+      "priceRange": "59-2999 RON",
       "sameAs": [
         "https://www.facebook.com/fightclubgl",
         "https://www.instagram.com/narcisa_fitness/"

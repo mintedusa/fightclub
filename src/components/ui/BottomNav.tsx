@@ -1,26 +1,29 @@
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Home, CalendarDays, Dumbbell, Tag, Film } from 'lucide-react';
+import { Home, CalendarDays, Dumbbell, Tag, Phone } from 'lucide-react';
 
 const items = [
-  { href: '/',        label: 'Acasă',   Icon: Home        },
-  { href: '/clase',   label: 'Clase',   Icon: Dumbbell    },
-  { href: '/orar',    label: 'Orar',    Icon: CalendarDays },
-  { href: '/preturi', label: 'Prețuri', Icon: Tag         },
-  { href: '/galerie', label: 'Galerie', Icon: Film        },
+  { href: '/', label: 'Acasă', Icon: Home },
+  { href: '/clase', label: 'Clase', Icon: Dumbbell },
+  { href: '/orar', label: 'Orar', Icon: CalendarDays },
+  { href: '/preturi', label: 'Prețuri', Icon: Tag },
+  { href: '/contact', label: 'Contact', Icon: Phone },
 ];
 
 export default function BottomNav() {
   return (
-    <nav className="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50">
+    <nav
+      aria-label="Navigare rapidă mobil"
+      className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-md"
+    >
       <div
-        className="flex items-center gap-1 px-2 py-2 rounded-full"
+        className="flex items-center justify-between gap-1 px-2 py-2 rounded-full"
         style={{
-          background: 'rgba(255,255,255,0.08)',
-          backdropFilter: 'blur(24px)',
-          WebkitBackdropFilter: 'blur(24px)',
-          border: '1px solid rgba(255,255,255,0.15)',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1)',
+          background: 'rgba(12, 18, 26, 0.9)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          border: '1px solid rgba(255,255,255,0.16)',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
         }}
       >
         {items.map(({ href, label, Icon }) => (
@@ -29,8 +32,8 @@ export default function BottomNav() {
             to={href}
             end={href === '/'}
             className={({ isActive }) =>
-              `relative flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-full transition-colors duration-200 ${
-                isActive ? 'text-gold' : 'text-white/50'
+              `relative flex-1 flex flex-col items-center gap-0.5 py-1.5 rounded-full transition-colors duration-200 ${
+                isActive ? 'text-gold' : 'text-white/70 hover:text-white'
               }`
             }
           >
@@ -44,10 +47,14 @@ export default function BottomNav() {
                   />
                 )}
                 <Icon
-                  className={`relative w-5 h-5 transition-transform duration-200 ${isActive ? 'scale-110' : ''}`}
-                  strokeWidth={isActive ? 2.5 : 1.8}
+                  className={`relative w-5 h-5 transition-transform duration-200 ${
+                    isActive ? 'scale-105' : ''
+                  }`}
+                  strokeWidth={isActive ? 2.4 : 1.8}
                 />
-                <span className="relative text-[9px] font-semibold tracking-wide">{label}</span>
+                <span className="relative text-[10px] font-semibold tracking-wide">
+                  {label}
+                </span>
               </>
             )}
           </NavLink>

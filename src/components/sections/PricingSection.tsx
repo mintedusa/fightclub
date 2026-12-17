@@ -1,302 +1,318 @@
 import { Fragment } from 'react';
-import { motion } from 'framer-motion';
-import { GraduationCap, Users, Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { GraduationCap, Users, Check, MessageCircle } from 'lucide-react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import {
+  multiMonthOffers,
+  experienceOffers,
+  groupClassPlans,
+  studentBenefits,
+} from '../../data/pricing';
+import { CLUB_INFO, getWhatsAppUrl } from '../../data/clubInfo';
+import { trackEvent } from '../../lib/analytics';
 
-const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.companyname.gma&pcampaignid=web_share';
-const APP_STORE_URL = 'https://apps.apple.com/ro/app/gma-gym-management-app/id1496040256';
+interface PricingSectionProps {
+  hideHeader?: boolean;
+}
 
-const multiMonthOffers = [
-  {
-    id: 'fitness',
-    label: 'Fitness',
-    rows: [
-      { period: '3 Luni', total: 499, monthly: 166 },
-      { period: '6 Luni', total: 899, monthly: 150 },
-      { period: '12 Luni', total: 1599, monthly: 133 },
-    ],
-  },
-  {
-    id: 'clase',
-    label: 'Clase de Grup',
-    rows: [
-      { period: '3 Luni', total: 849, monthly: 283 },
-      { period: '6 Luni', total: 1599, monthly: 266 },
-      { period: '12 Luni', total: 2799, monthly: 233 },
-    ],
-  },
-  {
-    id: 'combo',
-    label: 'Clase de Grup + Fitness',
-    rows: [
-      { period: '3 Luni', total: 899, monthly: 299 },
-      { period: '6 Luni', total: 1699, monthly: 283 },
-      { period: '12 Luni', total: 2999, monthly: 249 },
-    ],
-  },
-];
-
-const groupClassPlans = [
-  { label: '8 ședințe / lună', price: 259 },
-  { label: '12 ședințe / lună', price: 279 },
-];
-
-const studentBenefits = [
-  'Sală nouă, aparatură modernă',
-  'Ventilație proprie cu aer purificat – printre puținele săli din oraș',
-  'Sistem de acces inteligent – fără aglomerație',
-  'Condiții premium, atenție la detalii',
-];
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-};
-
-export default function PricingSection() {
+export default function PricingSection({ hideHeader = false }: PricingSectionProps) {
   const titleRef = useScrollAnimation<HTMLDivElement>();
+
+  const planActionHref = (planName: string) =>
+    getWhatsAppUrl(`Bună! Vreau informații / activare pentru abonamentul: ${planName}.`);
 
   return (
     <section className="py-20 bg-dark">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-
-        {/* Title */}
-        <div ref={titleRef} className="text-center mb-14">
-          <span className="text-gold text-sm font-bold uppercase tracking-widest">
-            Abonamente
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-black text-white mt-2">
-            Planuri & <span className="text-gold">Prețuri</span>
-          </h2>
-          <p className="text-muted text-sm mt-3">
-            Abonamentele se achiziționează la recepția sălii sau prin contact direct.
-          </p>
-        </div>
+        {!hideHeader && (
+          <div ref={titleRef} className="text-center mb-14 max-w-2xl mx-auto">
+            <span className="text-gold text-sm font-bold uppercase tracking-widest">
+              Abonamente
+            </span>
+            <h2 className="text-4xl sm:text-5xl font-black text-white mt-2">
+              Planuri & <span className="text-gold">Prețuri</span>
+            </h2>
+            <p className="text-white/75 text-sm sm:text-base mt-3 leading-relaxed">
+              Abonamentele se activează direct la recepție (Strada Saturn 34) sau rapid prin WhatsApp și telefon.
+            </p>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-
-          {/* ─── Left: Abonamente Lunare ─── */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-          >
+          {/* Left: Abonamente Lunare */}
+          <div>
             <h3 className="text-xs font-black uppercase tracking-[0.2em] text-gold mb-6 text-center lg:text-left">
-              Abonamente Lunare
+              Abonamente Lunare & Experience
             </h3>
 
             <div className="flex flex-col gap-4">
-
               {/* FITNESS */}
-              <motion.div variants={itemVariants} className="bg-surface border border-white/10 rounded-2xl p-5">
-                <p className="text-xs font-black uppercase tracking-widest text-gold/70 mb-1">Fitness</p>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-4xl font-black text-white">179</span>
-                  <span className="text-muted text-sm">RON / lună</span>
+              <div className="bg-surface border border-white/10 rounded-2xl p-6 flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-black uppercase tracking-widest text-gold mb-1">Fitness</p>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-4xl font-black text-white">179</span>
+                    <span className="text-white/75 text-sm">RON / lună</span>
+                  </div>
                 </div>
-              </motion.div>
+                <a
+                  href={planActionHref('Fitness — 179 RON / lună')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('pricing_cta_click', { plan: 'Fitness 179' })}
+                  className="text-xs font-bold text-gold border border-gold/40 hover:bg-gold hover:text-dark px-4 py-2.5 rounded-xl transition-colors shrink-0"
+                >
+                  Alege planul
+                </a>
+              </div>
 
               {/* OFERTĂ EXPERIENCE */}
-              <motion.div variants={itemVariants} className="bg-surface border border-white/10 rounded-2xl p-5">
-                <p className="text-xs font-black uppercase tracking-widest text-gold/70 mb-3">Ofertă Experience</p>
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted text-sm">7 zile experience</span>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-2xl font-black text-white">59</span>
-                      <span className="text-muted text-xs">RON</span>
-                    </div>
-                  </div>
-                  <div className="h-px bg-white/8" />
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted text-sm">14 zile experience</span>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-2xl font-black text-white">119</span>
-                      <span className="text-muted text-xs">RON</span>
-                    </div>
-                  </div>
+              <div className="bg-surface border border-gold/30 rounded-2xl p-6">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <p className="text-xs font-black uppercase tracking-widest text-gold">
+                    Ofertă Experience (pentru prima vizită)
+                  </p>
+                  <Link to="/experience" className="text-xs font-semibold text-white/80 hover:text-gold underline">
+                    Detalii
+                  </Link>
                 </div>
-              </motion.div>
+                <div className="flex flex-col gap-3">
+                  {experienceOffers.map((exp, idx) => (
+                    <Fragment key={exp.id}>
+                      <div className="flex items-center justify-between gap-4">
+                        <div>
+                          <span className="text-white font-semibold text-sm block">{exp.label}</span>
+                          <span className="text-white/65 text-xs">{exp.summary}</span>
+                        </div>
+                        <div className="flex items-baseline gap-1 shrink-0">
+                          <span className="text-2xl font-black text-gold">{exp.price}</span>
+                          <span className="text-white/75 text-xs">RON</span>
+                        </div>
+                      </div>
+                      {idx === 0 && <div className="h-px bg-white/10" />}
+                    </Fragment>
+                  ))}
+                </div>
+                <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-3">
+                  <a
+                    href={planActionHref('Ofertă Experience (7 zile 59 RON / 14 zile 119 RON)')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('pricing_cta_click', { plan: 'Experience' })}
+                    className="inline-flex items-center gap-1.5 bg-gold text-dark font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-gold-dark transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Rezervă pe WhatsApp</span>
+                  </a>
+                  <Link
+                    to="/contact?plan=7%20zile%20Experience%20(59%20RON)"
+                    className="inline-flex items-center text-white/80 hover:text-gold text-xs font-semibold px-3 py-2"
+                  >
+                    Sau lasă un mesaj →
+                  </Link>
+                </div>
+              </div>
 
               {/* CLASE DE GRUP */}
-              <motion.div variants={itemVariants} className="bg-surface border border-white/10 rounded-2xl p-5">
-                <p className="text-xs font-black uppercase tracking-widest text-gold/70 mb-3">Clase de Grup</p>
+              <div className="bg-surface border border-white/10 rounded-2xl p-6">
+                <p className="text-xs font-black uppercase tracking-widest text-gold mb-4">Clase de Grup</p>
                 <div className="flex flex-col gap-3">
                   {groupClassPlans.map((plan) => (
                     <Fragment key={plan.label}>
                       <div className="flex items-center justify-between">
-                        <span className="text-muted text-sm">{plan.label}</span>
+                        <div>
+                          <span className="text-white text-sm font-medium block">{plan.label}</span>
+                          <span className="text-white/60 text-xs">{plan.sessionsPerWeek}</span>
+                        </div>
                         <div className="flex items-baseline gap-1">
                           <span className="text-2xl font-black text-white">{plan.price}</span>
-                          <span className="text-muted text-xs">RON</span>
+                          <span className="text-white/75 text-xs">RON</span>
                         </div>
                       </div>
-                      <div className="h-px bg-white/8" />
+                      <div className="h-px bg-white/10" />
                     </Fragment>
                   ))}
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-white text-sm font-semibold">Full Access</p>
-                      <p className="text-muted text-xs">zilnic, luni – sâmbătă</p>
+                      <p className="text-white/65 text-xs">zilnic, luni – sâmbătă</p>
                     </div>
                     <div className="flex items-baseline gap-1">
                       <span className="text-2xl font-black text-white">299</span>
-                      <span className="text-muted text-xs">RON</span>
+                      <span className="text-white/75 text-xs">RON</span>
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
               {/* CLASE DE GRUP + FITNESS */}
-              <motion.div variants={itemVariants} className="bg-surface border border-white/10 rounded-2xl p-5">
-                <p className="text-xs font-black uppercase tracking-widest text-gold/70 mb-3">Clase de Grup + Fitness</p>
+              <div className="bg-surface border border-white/10 rounded-2xl p-6">
+                <p className="text-xs font-black uppercase tracking-widest text-gold mb-3">
+                  Clase de Grup + Fitness
+                </p>
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-white text-sm font-semibold">Full Access</p>
-                    <p className="text-muted text-xs">zilnic, luni – sâmbătă</p>
+                    <p className="text-white/65 text-xs">zilnic, luni – sâmbătă + acces complet fitness</p>
                   </div>
-                  <div className="flex items-baseline gap-1">
+                  <div className="flex items-baseline gap-1 shrink-0">
                     <span className="text-2xl font-black text-white">329</span>
-                    <span className="text-muted text-xs">RON</span>
+                    <span className="text-white/75 text-xs">RON</span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
               {/* FAMILY */}
-              <motion.div variants={itemVariants} className="bg-surface border border-white/10 rounded-2xl p-5">
-                <div className="flex items-center gap-2 mb-1">
-                  <Users className="w-5 h-5 text-gold shrink-0" />
-                  <p className="text-xs font-black uppercase tracking-widest text-gold/70">Ofertă Family</p>
+              <div className="bg-surface border border-white/10 rounded-2xl p-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <Users className="w-5 h-5 text-gold shrink-0" aria-hidden="true" />
+                  <p className="text-xs font-black uppercase tracking-widest text-gold">Ofertă Family</p>
                 </div>
-                <p className="text-muted text-xs mb-3">
+                <p className="text-white/80 text-sm mb-3 leading-relaxed">
                   Pentru cei cu abonament la clase care vor să aducă și o persoană la fitness — persoana de la fitness plătește doar:
                 </p>
                 <div className="flex items-baseline gap-1.5 mb-2">
                   <span className="text-3xl font-black text-white">149</span>
-                  <span className="text-muted text-sm">RON / lună</span>
+                  <span className="text-white/75 text-sm">RON / lună</span>
                 </div>
-                <p className="text-muted/70 text-xs italic">
+                <p className="text-white/60 text-xs">
                   Condiție: abonamentele trebuie făcute în același timp.
                 </p>
-              </motion.div>
+              </div>
 
               {/* ELEVI ȘI STUDENȚI */}
-              <motion.div
-                variants={itemVariants}
-                className="bg-gold/8 border border-gold/40 rounded-2xl p-5"
-              >
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <div className="flex items-center gap-2">
-                    <GraduationCap className="w-5 h-5 text-gold shrink-0" />
-                    <p className="text-xs font-black uppercase tracking-widest text-gold/80">
-                      Ofertă pentru Elevi și Studenți
-                    </p>
-                  </div>
-                  <span className="bg-gold text-dark text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wider whitespace-nowrap shrink-0">
-                    Cea mai bună ofertă!
-                  </span>
+              <div className="bg-surface border border-gold/40 rounded-2xl p-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <GraduationCap className="w-5 h-5 text-gold shrink-0" aria-hidden="true" />
+                  <p className="text-xs font-black uppercase tracking-widest text-gold">
+                    Ofertă Elevi și Studenți · Cea mai bună ofertă
+                  </p>
                 </div>
-                <p className="text-white text-sm font-bold mb-3">Full Fitness All Day</p>
+                <p className="text-white text-base font-bold mb-2">Full Fitness All Day</p>
                 <div className="flex items-baseline gap-1.5 mb-4">
                   <span className="text-4xl font-black text-gold">149</span>
-                  <span className="text-muted text-sm">RON / lună</span>
+                  <span className="text-white/75 text-sm">RON / lună</span>
                 </div>
                 <ul className="flex flex-col gap-2 mb-4">
                   {studentBenefits.map((b) => (
-                    <li key={b} className="flex items-start gap-2 text-muted text-xs">
-                      <Check className="w-3.5 h-3.5 text-gold mt-0.5 shrink-0" />
-                      {b}
+                    <li key={b} className="flex items-start gap-2 text-white/80 text-xs leading-relaxed">
+                      <Check className="w-4 h-4 text-gold mt-0.5 shrink-0" aria-hidden="true" />
+                      <span>{b}</span>
                     </li>
                   ))}
                 </ul>
-                <p className="text-gold/80 text-sm italic">Investește în tine, acum!</p>
-              </motion.div>
-
+                <a
+                  href={planActionHref('Ofertă Elevi și Studenți — 149 RON / lună')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('pricing_cta_click', { plan: 'Elevi Studenti 149' })}
+                  className="inline-flex items-center gap-2 bg-gold text-dark font-bold text-xs px-5 py-2.5 rounded-xl hover:bg-gold-dark transition-colors"
+                >
+                  Activează oferta elevi/studenți
+                </a>
+              </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* ─── Right: Oferte 3/6/12 Luni ─── */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-          >
+          {/* Right: Oferte 3/6/12 Luni */}
+          <div>
             <h3 className="text-xs font-black uppercase tracking-[0.2em] text-gold mb-6 text-center lg:text-left">
               Oferte Abonamente 3, 6 și 12 Luni
             </h3>
 
             <div className="flex flex-col gap-6">
               {multiMonthOffers.map((cat) => (
-                <motion.div
+                <div
                   key={cat.id}
-                  variants={itemVariants}
                   className="bg-surface border border-white/10 rounded-2xl overflow-hidden"
                 >
-                  <div className="px-5 pt-4 pb-3">
-                    <p className="text-xs font-black uppercase tracking-widest text-gold/70">{cat.label}</p>
+                  <div className="px-5 pt-4 pb-3 flex items-center justify-between gap-2">
+                    <p className="text-xs font-black uppercase tracking-widest text-gold">{cat.label}</p>
+                    <a
+                      href={planActionHref(`Abonament ${cat.label} pe termen lung`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-white/75 hover:text-gold font-semibold"
+                    >
+                      Solicită →
+                    </a>
                   </div>
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-t border-white/8">
-                        <th className="text-left px-5 py-2 text-[10px] font-black uppercase tracking-widest text-muted/60">Perioadă</th>
-                        <th className="text-right px-5 py-2 text-[10px] font-black uppercase tracking-widest text-muted/60">Preț total</th>
-                        <th className="text-right px-5 py-2 text-[10px] font-black uppercase tracking-widest text-muted/60">Echivalent lunar</th>
+                      <tr className="border-t border-white/10">
+                        <th scope="col" className="text-left px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-white/60">
+                          Perioadă
+                        </th>
+                        <th scope="col" className="text-right px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-white/60">
+                          Preț total
+                        </th>
+                        <th scope="col" className="text-right px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-white/60">
+                          Echivalent lunar
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
                       {cat.rows.map((row, i) => (
                         <tr
                           key={row.period}
-                          className={`border-t border-white/8 ${i === 2 ? 'bg-gold/5' : ''}`}
+                          className={`border-t border-white/10 ${i === 2 ? 'bg-gold/10' : ''}`}
                         >
-                          <td className="px-5 py-3 font-semibold text-white">{row.period}</td>
-                          <td className="px-5 py-3 text-right text-white">{row.total} RON</td>
-                          <td className={`px-5 py-3 text-right font-bold ${i === 2 ? 'text-gold' : 'text-muted'}`}>
+                          <td className="px-5 py-3.5 font-semibold text-white">{row.period}</td>
+                          <td className="px-5 py-3.5 text-right text-white">{row.total} RON</td>
+                          <td className={`px-5 py-3.5 text-right font-bold ${i === 2 ? 'text-gold' : 'text-white/80'}`}>
                             {row.monthly} RON / lună
                           </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
-                </motion.div>
+                </div>
               ))}
-            </div>
-          </motion.div>
 
+              <div className="bg-surface border border-white/10 rounded-2xl p-6">
+                <h4 className="text-white font-bold text-lg mb-2">
+                  Cauți Antrenor Personal sau Kinetoterapie?
+                </h4>
+                <p className="text-white/75 text-sm leading-relaxed mb-4">
+                  Lucrează 1-la-1 cu Ionuț Cocoș (Personal Trainer & Kinetoterapeut) pentru programe adaptate posturii, obiectivelor tale sau recuperării medicale.
+                </p>
+                <Link
+                  to="/antrenament-personal-kinetoterapie"
+                  className="inline-block text-gold text-sm font-bold hover:underline"
+                >
+                  Vezi detalii Antrenament Personal & Kineto →
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* GMA CTA */}
-        <div className="mt-14 text-center">
-          <p className="text-muted text-sm mb-4">
+        <div className="mt-14 text-center pt-10 border-t border-white/10">
+          <p className="text-white/80 text-sm mb-4">
             Descarcă aplicația <span className="text-gold font-semibold">GMA</span> pentru orar, rezervări și gestionarea abonamentului
           </p>
           <div className="flex justify-center gap-3 flex-wrap">
             <a
-              href={APP_STORE_URL}
+              href={CLUB_INFO.gmaApp.appStoreUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-gold/50 text-white px-5 py-2.5 rounded-xl transition-all text-sm font-semibold"
+              onClick={() => trackEvent('gma_download_click', { store: 'app_store', location: 'pricing' })}
+              className="flex items-center gap-2 bg-surface hover:bg-surface-2 border border-white/15 hover:border-gold/50 text-white px-5 py-2.5 rounded-xl transition-colors text-sm font-semibold"
             >
               App Store
             </a>
             <a
-              href={GOOGLE_PLAY_URL}
+              href={CLUB_INFO.gmaApp.googlePlayUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-gold/50 text-white px-5 py-2.5 rounded-xl transition-all text-sm font-semibold"
+              onClick={() => trackEvent('gma_download_click', { store: 'google_play', location: 'pricing' })}
+              className="flex items-center gap-2 bg-surface hover:bg-surface-2 border border-white/15 hover:border-gold/50 text-white px-5 py-2.5 rounded-xl transition-colors text-sm font-semibold"
             >
               Google Play
             </a>
           </div>
         </div>
-
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import TrainerCard from '../ui/TrainerCard';
 import { trainers } from '../../data/trainers';
@@ -7,24 +8,33 @@ export default function TrainersSection() {
 
   return (
     <section className="py-20 bg-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div ref={titleRef} className="text-center mb-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div ref={titleRef} className="text-center mb-12 max-w-2xl mx-auto">
           <span className="text-gold text-sm font-bold uppercase tracking-widest">
             Echipa noastră
           </span>
           <h2 className="text-4xl sm:text-5xl font-black text-white mt-2">
             Trainerii <span className="text-gold">Noștri</span>
           </h2>
-          <p className="text-muted mt-4 max-w-xl mx-auto">
-            Profesioniști certificați dedicați transformării tale. Treci cu
-            mouse-ul peste un card pentru detalii.
+          <p className="text-white/75 mt-4 leading-relaxed">
+            Instructori certificați și kinetoterapeut dedicați rezultatelor tale.
+            Apasă pe „Vezi specializări & bio” pe orice card pentru detalii.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {trainers.map((trainer, i) => (
-            <TrainerCard key={trainer.id} trainer={trainer} index={i} />
+        <div className="flex flex-wrap justify-center gap-6">
+          {trainers.map((trainer) => (
+            <TrainerCard key={trainer.id} trainer={trainer} />
           ))}
+        </div>
+
+        <div className="text-center mt-10">
+          <Link
+            to="/antrenament-personal-kinetoterapie"
+            className="inline-block border border-gold/50 text-gold text-sm font-semibold px-6 py-3 rounded-xl hover:bg-gold hover:text-dark transition-colors"
+          >
+            Cauți antrenament 1-la-1 sau recuperare kineto? →
+          </Link>
         </div>
       </div>
     </section>
