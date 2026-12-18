@@ -111,7 +111,7 @@ export default function Navbar() {
         <Link
           to="/"
           aria-label="FightClub Galați — Pagina principală"
-          className="flex items-center shrink-0 rounded-xl bg-dark/55 px-2.5 py-1 backdrop-blur-md border border-white/10"
+          className="flex items-center shrink-0"
         >
           <img
             src="/logo.png"
@@ -173,7 +173,7 @@ export default function Navbar() {
                 to="/"
                 onClick={() => setMobileOpen(false)}
                 aria-label="FightClub Galați — Acasă"
-                className="block rounded-xl bg-dark/65 px-2 py-1 backdrop-blur-md border border-white/10"
+                className="block"
               >
                 <img
                   src="/logo.png"
