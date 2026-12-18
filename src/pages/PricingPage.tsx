@@ -7,7 +7,7 @@ export default function PricingPage() {
     <>
       <SeoHead
         title="Prețuri & Abonamente Galați | FightClub Galați"
-        description="Abonamente fitness și clase de grup FightClub Galați: 7 zile Experience 59 RON, Fitness 179 RON, Elevi & Studenți 149 RON, Family 149 RON, pachete 3, 6 și 12 luni."
+        description="Abonamente fitness și clase de grup FightClub Galați: 7 zile Experience 59 RON, Fitness 159 RON, Elevi & Studenți 129 RON, Family 149 RON, pachete 3, 6 și 12 luni."
         path="/preturi"
       />
 

@@ -37,9 +37,9 @@ export const faqItems: FaqItem[] = [
   },
   {
     id: 'elevi-studenti',
-    question: 'Ce include abonamentul pentru Elevi și Studenți de 149 RON/lună?',
+    question: 'Ce include abonamentul pentru Elevi și Studenți de 129 RON/lună?',
     answer:
-      'Include acces Full Fitness All Day în sala dotată cu aparatură modernă, sistem propriu de ventilație cu aer purificat și acces inteligent fără aglomerație, la tarif redus de 149 RON / lună.',
+      'Include acces Full Fitness All Day în sala dotată cu aparatură modernă, sistem propriu de ventilație cu aer purificat și acces inteligent fără aglomerație, la tarif redus de 129 RON / lună.',
   },
   {
     id: 'family-offer',

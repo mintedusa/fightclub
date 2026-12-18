@@ -2,6 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl } from '../../data/clubInfo';
+import {
+  FITNESS_MONTHLY_PRICE,
+  STUDENT_MONTHLY_PRICE,
+  multiMonthOffers,
+} from '../../data/pricing';
 import { trackEvent } from '../../lib/analytics';
 
 type Goal = 'test' | 'fitness' | 'classes' | 'both' | 'student';
@@ -20,21 +25,33 @@ function computeRecommendation(goal: Goal, horizon: Horizon, frequency: Frequenc
   }
 
   if (goal === 'student') {
+    const monthlySavings = FITNESS_MONTHLY_PRICE - STUDENT_MONTHLY_PRICE;
     return {
-      title: 'Elevi & Studenți Full Fitness All Day — 149 RON / lună',
+      title: `Elevi & Studenți Full Fitness All Day — ${STUDENT_MONTHLY_PRICE} RON / lună`,
       subtitle: 'Acces complet în sala de fitness la tarif preferențial',
-      reason: 'Economisești 30 RON în fiecare lună față de abonamentul standard de fitness (179 RON).',
-      planSlug: 'Elevi și Studenți (149 RON/lună)',
-      savings: 'Economisești 30 RON / lună',
+      reason: `Economisești ${monthlySavings} RON în fiecare lună față de abonamentul standard de fitness (${FITNESS_MONTHLY_PRICE} RON).`,
+      planSlug: `Elevi și Studenți (${STUDENT_MONTHLY_PRICE} RON/lună)`,
+      savings: `Economisești ${monthlySavings} RON / lună`,
     };
   }
 
   if (goal === 'fitness') {
+    const fitnessOffer = multiMonthOffers.find((o) => o.id === 'fitness')!;
+    const rowForMonths = (months: number) => fitnessOffer.rows.find((r) => r.months === months)!;
+    const formatLongTerm = (months: number) => {
+      const row = rowForMonths(months);
+      const diff = fitnessOffer.baseMonthly * months - row.total;
+      const suffix = months === 12 ? 'pe an' : 'față de plata lunară';
+      return {
+        title: `Fitness ${row.period} — ${row.total} RON (${row.monthly} RON / lună)`,
+        savings: diff > 0 ? `Economisești ${diff} RON ${suffix}` : null,
+      };
+    };
     const map: Record<Horizon, { title: string; savings: string | null }> = {
-      '1m': { title: 'Fitness Lunar — 179 RON / lună', savings: null },
-      '3m': { title: 'Fitness 3 Luni — 499 RON (166 RON / lună)', savings: 'Economisești 38 RON față de plata lunară' },
-      '6m': { title: 'Fitness 6 Luni — 899 RON (150 RON / lună)', savings: 'Economisești 175 RON față de plata lunară' },
-      '12m': { title: 'Fitness 12 Luni — 1599 RON (133 RON / lună)', savings: 'Economisești 549 RON pe an' },
+      '1m': { title: `Fitness Lunar — ${FITNESS_MONTHLY_PRICE} RON / lună`, savings: null },
+      '3m': formatLongTerm(3),
+      '6m': formatLongTerm(6),
+      '12m': formatLongTerm(12),
     };
     const pick = map[horizon];
     return {

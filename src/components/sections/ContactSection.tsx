@@ -9,10 +9,10 @@ import { trackEvent } from '../../lib/analytics';
 const INTEREST_OPTIONS = [
   'Ofertă 7 zile Experience (59 RON)',
   'Ofertă 14 zile Experience (119 RON)',
-  'Abonament Fitness (179 RON / lună)',
+  'Abonament Fitness (159 RON / lună)',
   'Clase de Grup (8 / 12 ședințe sau Full Access)',
   'Clase de Grup + Fitness',
-  'Ofertă Elevi și Studenți (149 RON / lună)',
+  'Ofertă Elevi și Studenți (129 RON / lună)',
   'Ofertă Family (149 RON / lună)',
   'Personal Training & Kinetoterapie (Ionuț Cocoș)',
   'Altă întrebare',

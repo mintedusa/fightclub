@@ -30,7 +30,7 @@ export default function HomePage() {
     <>
       <SeoHead
         title="FightClub Galați — Sală de Fitness & Aerobic | Strada Saturn 34"
-        description="Sală de fitness și aerobic în Galați (Str. Saturn 34). Clase de Mortal Kombat, Body Pump, Pilates, Tabata, Bosu și SuperFit. 7 zile Experience la 59 lei, abonamente de la 149 lei/lună."
+        description="Sală de fitness și aerobic în Galați (Str. Saturn 34). Clase de Mortal Kombat, Body Pump, Pilates, Tabata, Bosu și SuperFit. 7 zile Experience la 59 lei, abonamente de la 129 lei/lună."
         path="/"
         jsonLd={homeFaqSchema}
       />

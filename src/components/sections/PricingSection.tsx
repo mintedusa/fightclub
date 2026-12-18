@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { GraduationCap, Users, Check, MessageCircle } from 'lucide-react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import {
+  FITNESS_MONTHLY_PRICE,
+  STUDENT_MONTHLY_PRICE,
   multiMonthOffers,
   experienceOffers,
   groupClassPlans,
@@ -51,15 +53,15 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
                 <div>
                   <p className="text-xs font-black uppercase tracking-widest text-gold mb-1">Fitness</p>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-4xl font-black text-white">179</span>
+                    <span className="text-4xl font-black text-white">{FITNESS_MONTHLY_PRICE}</span>
                     <span className="text-white/75 text-sm">RON / lună</span>
                   </div>
                 </div>
                 <a
-                  href={planActionHref('Fitness — 179 RON / lună')}
+                  href={planActionHref(`Fitness — ${FITNESS_MONTHLY_PRICE} RON / lună`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent('pricing_cta_click', { plan: 'Fitness 179' })}
+                  onClick={() => trackEvent('pricing_cta_click', { plan: `Fitness ${FITNESS_MONTHLY_PRICE}` })}
                   className="text-xs font-bold text-gold border border-gold/40 hover:bg-gold hover:text-dark px-4 py-2.5 rounded-xl transition-colors shrink-0"
                 >
                   Alege planul
@@ -190,7 +192,7 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
                 </div>
                 <p className="text-white text-base font-bold mb-2">Full Fitness All Day</p>
                 <div className="flex items-baseline gap-1.5 mb-4">
-                  <span className="text-4xl font-black text-gold">149</span>
+                  <span className="text-4xl font-black text-gold">{STUDENT_MONTHLY_PRICE}</span>
                   <span className="text-white/75 text-sm">RON / lună</span>
                 </div>
                 <ul className="flex flex-col gap-2 mb-4">
@@ -202,10 +204,10 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
                   ))}
                 </ul>
                 <a
-                  href={planActionHref('Ofertă Elevi și Studenți — 149 RON / lună')}
+                  href={planActionHref(`Ofertă Elevi și Studenți — ${STUDENT_MONTHLY_PRICE} RON / lună`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent('pricing_cta_click', { plan: 'Elevi Studenti 149' })}
+                  onClick={() => trackEvent('pricing_cta_click', { plan: `Elevi Studenti ${STUDENT_MONTHLY_PRICE}` })}
                   className="inline-flex items-center gap-2 bg-gold text-dark font-bold text-xs px-5 py-2.5 rounded-xl hover:bg-gold-dark transition-colors"
                 >
                   Activează oferta elevi/studenți

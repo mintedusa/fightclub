@@ -1,3 +1,6 @@
+export const FITNESS_MONTHLY_PRICE = 159;
+export const STUDENT_MONTHLY_PRICE = 129;
+
 export interface MultiMonthRow {
   period: string;
   months: number;
@@ -16,11 +19,11 @@ export const multiMonthOffers: MultiMonthOffer[] = [
   {
     id: 'fitness',
     label: 'Fitness',
-    baseMonthly: 179,
+    baseMonthly: FITNESS_MONTHLY_PRICE,
     rows: [
-      { period: '3 Luni', months: 3, total: 499, monthly: 166 },
-      { period: '6 Luni', months: 6, total: 899, monthly: 150 },
-      { period: '12 Luni', months: 12, total: 1599, monthly: 133 },
+      { period: '3 Luni', months: 3, total: 449, monthly: 150 },
+      { period: '6 Luni', months: 6, total: 839, monthly: 140 },
+      { period: '12 Luni', months: 12, total: 1499, monthly: 125 },
     ],
   },
   {
