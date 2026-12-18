@@ -116,9 +116,9 @@ export default function Navbar() {
           <img
             src="/logo.png"
             alt="FightClub Galați"
-            width={132}
-            height={68}
-            className="h-14 lg:h-16 w-auto"
+            width={139}
+            height={93}
+            className="h-[81px] lg:h-[93px] w-auto"
           />
         </Link>
 
@@ -158,7 +158,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile: Logo + Menu trigger */}
-      <div className="md:hidden relative h-20 px-4">
+      <div className="md:hidden relative h-24 px-4">
         <AnimatePresence>
           {(logoVisible || mobileOpen) && (
             <motion.div
@@ -178,9 +178,9 @@ export default function Navbar() {
                 <img
                   src="/logo.png"
                   alt="FightClub Galați"
-                  width={110}
-                  height={56}
-                  className="h-14 w-auto"
+                  width={121}
+                  height={81}
+                  className="h-[81px] w-auto"
                 />
               </Link>
             </motion.div>
