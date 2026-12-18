@@ -140,10 +140,7 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {!hideHeader && (
           <div ref={titleRef} className="text-center mb-12 max-w-2xl mx-auto">
-            <span className="text-gold text-sm font-bold uppercase tracking-widest">
-              Contactează-ne
-            </span>
-            <h2 className="text-4xl sm:text-5xl font-black text-white mt-2">
+            <h2 className="text-4xl sm:text-5xl font-black text-white">
               Hai la <span className="text-gold">FightClub</span>
             </h2>
             <p className="text-white/75 text-base mt-3 leading-relaxed">

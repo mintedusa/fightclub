@@ -70,10 +70,7 @@ export default function GalleryPage() {
       <div className="min-h-screen bg-dark pt-32 pb-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-12 max-w-xl mx-auto">
-            <span className="text-gold text-sm font-bold uppercase tracking-widest">
-              FightClub Galați
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-white mt-2">
+            <h1 className="text-4xl sm:text-5xl font-black text-white">
               Galerie <span className="text-gold">Video</span>
             </h1>
             <p className="text-white/75 text-sm sm:text-base mt-3">

@@ -28,10 +28,7 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {!hideHeader && (
           <div ref={titleRef} className="text-center mb-14 max-w-2xl mx-auto">
-            <span className="text-gold text-sm font-bold uppercase tracking-widest">
-              Abonamente
-            </span>
-            <h2 className="text-4xl sm:text-5xl font-black text-white mt-2">
+            <h2 className="text-4xl sm:text-5xl font-black text-white">
               Planuri & <span className="text-gold">Prețuri</span>
             </h2>
             <p className="text-white/75 text-sm sm:text-base mt-3 leading-relaxed">
@@ -51,7 +48,7 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
               {/* FITNESS */}
               <div className="bg-surface border border-white/10 rounded-2xl p-6 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-widest text-gold mb-1">Fitness</p>
+                  <p className="text-xs font-black uppercase text-gold mb-1">Fitness</p>
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-4xl font-black text-white">{FITNESS_MONTHLY_PRICE}</span>
                     <span className="text-white/75 text-sm">RON / lună</span>
@@ -71,7 +68,7 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
               {/* OFERTĂ EXPERIENCE */}
               <div className="bg-surface border border-gold/30 rounded-2xl p-6">
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <p className="text-xs font-black uppercase tracking-widest text-gold">
+                  <p className="text-xs font-black uppercase text-gold">
                     Ofertă Experience (pentru prima vizită)
                   </p>
                   <Link to="/experience" className="text-xs font-semibold text-white/80 hover:text-gold underline">
@@ -117,7 +114,7 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
 
               {/* CLASE DE GRUP */}
               <div className="bg-surface border border-white/10 rounded-2xl p-6">
-                <p className="text-xs font-black uppercase tracking-widest text-gold mb-4">Clase de Grup</p>
+                <p className="text-xs font-black uppercase text-gold mb-4">Clase de Grup</p>
                 <div className="flex flex-col gap-3">
                   {groupClassPlans.map((plan) => (
                     <Fragment key={plan.label}>
@@ -149,7 +146,7 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
 
               {/* CLASE DE GRUP + FITNESS */}
               <div className="bg-surface border border-white/10 rounded-2xl p-6">
-                <p className="text-xs font-black uppercase tracking-widest text-gold mb-3">
+                <p className="text-xs font-black uppercase text-gold mb-3">
                   Clase de Grup + Fitness
                 </p>
                 <div className="flex items-center justify-between">
@@ -168,7 +165,7 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
               <div className="bg-surface border border-white/10 rounded-2xl p-6">
                 <div className="flex items-center gap-2 mb-2">
                   <Users className="w-5 h-5 text-gold shrink-0" aria-hidden="true" />
-                  <p className="text-xs font-black uppercase tracking-widest text-gold">Ofertă Family</p>
+                  <p className="text-xs font-black uppercase text-gold">Ofertă Family</p>
                 </div>
                 <p className="text-white/80 text-sm mb-3 leading-relaxed">
                   Pentru cei cu abonament la clase care vor să aducă și o persoană la fitness — persoana de la fitness plătește doar:
@@ -186,7 +183,7 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
               <div className="bg-surface border border-gold/40 rounded-2xl p-6">
                 <div className="flex items-center gap-2 mb-2">
                   <GraduationCap className="w-5 h-5 text-gold shrink-0" aria-hidden="true" />
-                  <p className="text-xs font-black uppercase tracking-widest text-gold">
+                  <p className="text-xs font-black uppercase text-gold">
                     Ofertă Elevi și Studenți · Cea mai bună ofertă
                   </p>
                 </div>
@@ -229,7 +226,7 @@ export default function PricingSection({ hideHeader = false }: PricingSectionPro
                   className="bg-surface border border-white/10 rounded-2xl overflow-hidden"
                 >
                   <div className="px-5 pt-4 pb-3 flex items-center justify-between gap-2">
-                    <p className="text-xs font-black uppercase tracking-widest text-gold">{cat.label}</p>
+                    <p className="text-xs font-black uppercase text-gold">{cat.label}</p>
                     <a
                       href={planActionHref(`Abonament ${cat.label} pe termen lung`)}
                       target="_blank"

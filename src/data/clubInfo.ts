@@ -10,7 +10,7 @@ export const CLUB_INFO = {
   phoneHref: 'tel:+40752960301',
   whatsappNumber: '40752960301',
   email: 'contact@fightclubgalati.ro',
-  hoursSummary: 'L–V: 06:00–22:00 · S–D: 08:00–20:00',
+  hoursSummary: 'L–V: 07:00–22:00 · S: 07:00–17:00 · D: Închis',
   classesHoursSummary: 'L–V: 08:10 / 16:30–20:30 · S: 08:30–09:30',
   geo: {
     lat: 45.4216877,

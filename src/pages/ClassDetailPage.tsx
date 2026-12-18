@@ -54,7 +54,7 @@ export default function ClassDetailPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <p className="text-gold text-xs font-bold uppercase tracking-widest">
+              <p className="text-gold text-xs font-bold uppercase">
                 {gymClass.category} · Nivel {gymClass.level} · {gymClass.duration}
               </p>
               <h1 className="text-4xl sm:text-5xl font-black text-white leading-tight">

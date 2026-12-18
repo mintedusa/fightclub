@@ -56,7 +56,7 @@ function computeRecommendation(goal: Goal, horizon: Horizon, frequency: Frequenc
     const pick = map[horizon];
     return {
       title: pick.title,
-      subtitle: 'Acces în zona de aparate și greutăți (L–V 06–22, S–D 08–20)',
+      subtitle: 'Acces în zona de aparate și greutăți (L–V 07:00–22:00, S 07:00–17:00)',
       reason: 'Ideal dacă preferi să te antrenezi la propriul program pe aparatele moderne din sală.',
       planSlug: pick.title,
       savings: pick.savings,
@@ -117,7 +117,7 @@ function computeRecommendation(goal: Goal, horizon: Horizon, frequency: Frequenc
   const combo = comboMap[horizon];
   return {
     title: combo.title,
-    subtitle: 'Combinația completă: toate clasele de grup + sala de fitness zilnic',
+    subtitle: 'Combinația completă: toate clasele de grup + sala de fitness (L–S)',
     reason: 'Poți combina clasele de grup cu antrenamente suplimentare în zona de aparate și cardio.',
     planSlug: combo.title,
     savings: combo.savings,
@@ -142,9 +142,6 @@ export default function PlanRecommender() {
     <section aria-label="Calculator recomandare abonament" className="py-12 bg-surface border-y border-white/10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-8">
-          <p className="text-gold text-xs font-bold uppercase tracking-widest mb-1">
-            Selector rapid de abonament
-          </p>
           <h2 className="text-2xl sm:text-3xl font-black text-white">
             Nu știi ce plan ți se potrivește? Află în 10 secunde
           </h2>
@@ -214,7 +211,6 @@ export default function PlanRecommender() {
           </div>
 
           <div className="lg:col-span-5 bg-dark rounded-2xl p-6 border border-gold/40 space-y-4">
-            <p className="text-gold text-xs font-bold uppercase tracking-widest">Recomandarea potrivită</p>
             <h3 className="text-white text-2xl font-black leading-snug">{rec.title}</h3>
             <p className="text-gold text-sm font-semibold">{rec.subtitle}</p>
             <p className="text-white/75 text-sm leading-relaxed">{rec.reason}</p>

@@ -28,10 +28,7 @@ export default function FaqPage() {
       />
 
       <div className="pt-32 pb-12 bg-surface text-center px-4">
-        <span className="text-gold text-sm font-bold uppercase tracking-widest">
-          Informații utile
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-black text-white mt-2">
+        <h1 className="text-4xl sm:text-5xl font-black text-white">
           Întrebări <span className="text-gold">Frecvente</span>
         </h1>
         <p className="text-white/75 mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">

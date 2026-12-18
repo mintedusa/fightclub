@@ -60,9 +60,6 @@ export default function GuideArticlePage() {
             <span>Toate articolele</span>
           </Link>
 
-          <p className="text-gold text-xs font-bold uppercase tracking-widest">
-            {article.category}
-          </p>
           <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">
             {article.title}
           </h1>
@@ -126,8 +123,7 @@ export default function GuideArticlePage() {
 
           <div className="bg-surface border border-gold/40 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-gold text-xs font-bold uppercase tracking-widest">Pasul următor</p>
-              <p className="text-white text-lg font-bold mt-1">
+              <p className="text-white text-lg font-bold">
                 Vino să testezi sala FightClub Galați pe Strada Saturn 34
               </p>
             </div>

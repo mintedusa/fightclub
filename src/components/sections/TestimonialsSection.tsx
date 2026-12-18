@@ -11,10 +11,7 @@ export default function TestimonialsSection() {
     <section className="py-20 bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div ref={titleRef} className="text-center mb-12 max-w-2xl mx-auto">
-          <span className="text-gold text-sm font-bold uppercase tracking-widest">
-            Comunitatea FightClub Galați
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-black text-white mt-2">
+          <h2 className="text-4xl sm:text-5xl font-black text-white">
             Ce apreciază <span className="text-gold">membrii noștri</span>
           </h2>
           <p className="text-white/75 mt-4 leading-relaxed">
@@ -29,9 +26,6 @@ export default function TestimonialsSection() {
               key={item.id}
               className="bg-dark/60 border border-white/10 rounded-2xl p-6 flex flex-col gap-3"
             >
-              <span className="text-gold text-xs font-bold uppercase tracking-widest">
-                {item.tag}
-              </span>
               <h3 className="text-white text-xl font-bold">{item.title}</h3>
               <p className="text-white/75 text-sm leading-relaxed">{item.summary}</p>
             </article>

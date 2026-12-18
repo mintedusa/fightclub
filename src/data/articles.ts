@@ -46,7 +46,7 @@ export const guideArticles: GuideArticle[] = [
       {
         heading: '3. Orele potrivite programului tău real',
         paragraphs: [
-          'Verifică din start dacă poți ajunge consecvent de 2–3 ori pe săptămână. Zona noastră de fitness este deschisă L–V între 06:00 și 22:00 (și în weekend 08:00–20:00), iar clasele de grup sunt împărțite atât dimineața (08:10), cât și seara (16:30–20:30).',
+          'Verifică din start dacă poți ajunge consecvent de 2–3 ori pe săptămână. Zona noastră de fitness este deschisă L–V între 07:00 și 22:00 și Sâmbătă între 07:00 și 17:00 (Duminică închis), iar clasele de grup sunt împărțite atât dimineața (08:10), cât și seara (16:30–20:30).',
         ],
       },
       {

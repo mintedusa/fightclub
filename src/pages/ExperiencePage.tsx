@@ -63,8 +63,7 @@ export default function ExperiencePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-surface border border-gold/40 rounded-2xl p-7 flex flex-col justify-between gap-4">
               <div>
-                <p className="text-gold text-xs font-bold uppercase tracking-widest">Opțiunea 1</p>
-                <h2 className="text-3xl font-black text-white mt-1">7 Zile Experience — 59 RON</h2>
+                <h2 className="text-3xl font-black text-white">7 Zile Experience — 59 RON</h2>
                 <p className="text-white/75 text-sm leading-relaxed mt-2">
                   Ideal pentru prima săptămână: testezi sala modernă și intri în ritmul claselor de grup fără obligații pe termen lung.
                 </p>
@@ -81,8 +80,7 @@ export default function ExperiencePage() {
 
             <div className="bg-surface border border-white/10 rounded-2xl p-7 flex flex-col justify-between gap-4">
               <div>
-                <p className="text-gold text-xs font-bold uppercase tracking-widest">Opțiunea 2</p>
-                <h2 className="text-3xl font-black text-white mt-1">14 Zile Experience — 119 RON</h2>
+                <h2 className="text-3xl font-black text-white">14 Zile Experience — 119 RON</h2>
                 <p className="text-white/75 text-sm leading-relaxed mt-2">
                   Două săptămâni complete în care poți încerca atât clase cardio, cât și Pilates, Bosu sau antrenamentele de fitness.
                 </p>
@@ -101,10 +99,7 @@ export default function ExperiencePage() {
           {/* Beginner friendly schedule */}
           <section className="space-y-6">
             <div className="max-w-2xl">
-              <p className="text-gold text-xs font-bold uppercase tracking-widest">
-                Recomandat pentru prima săptămână
-              </p>
-              <h2 className="text-3xl font-black text-white mt-1">
+              <h2 className="text-3xl font-black text-white">
                 Clase potrivite pentru începători (ora 16:30)
               </h2>
               <p className="text-white/75 text-sm leading-relaxed mt-2">

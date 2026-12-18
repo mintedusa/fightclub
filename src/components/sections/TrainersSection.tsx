@@ -10,10 +10,7 @@ export default function TrainersSection() {
     <section className="py-20 bg-surface">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div ref={titleRef} className="text-center mb-12 max-w-2xl mx-auto">
-          <span className="text-gold text-sm font-bold uppercase tracking-widest">
-            Echipa noastră
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-black text-white mt-2">
+          <h2 className="text-4xl sm:text-5xl font-black text-white">
             Trainerii <span className="text-gold">Noștri</span>
           </h2>
           <p className="text-white/75 mt-4 leading-relaxed">

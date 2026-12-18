@@ -19,10 +19,7 @@ export default function FaqSection({ limit, hideHeader = false }: FaqSectionProp
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {!hideHeader && (
           <div className="text-center mb-12">
-            <span className="text-gold text-sm font-bold uppercase tracking-widest">
-              Întrebări frecvente
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white mt-2">
+            <h2 className="text-3xl sm:text-5xl font-black text-white">
               Tot ce vrei să știi <span className="text-gold">înainte să vii</span>
             </h2>
           </div>

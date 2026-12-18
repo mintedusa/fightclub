@@ -16,10 +16,7 @@ export default function ClassesSection() {
     <section id="clase" className="py-20 bg-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div ref={titleRef} className="text-center mb-12 max-w-2xl mx-auto">
-          <span className="text-gold text-sm font-bold uppercase tracking-widest">
-            Programele noastre
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-black text-white mt-2">
+          <h2 className="text-4xl sm:text-5xl font-black text-white">
             Clase & <span className="text-gold">Programe</span>
           </h2>
           <p className="text-white/75 mt-4 leading-relaxed">

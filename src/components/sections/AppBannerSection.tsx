@@ -42,9 +42,6 @@ export default function AppBannerSection() {
               className="w-16 h-16 rounded-2xl object-contain shrink-0"
             />
             <div>
-              <p className="text-xs text-gold font-bold uppercase tracking-widest mb-1">
-                Aplicația GMA
-              </p>
               <h2 className="text-white font-bold text-lg sm:text-xl leading-tight">
                 Rezervi clasele și intri în sală cu telefonul
               </h2>

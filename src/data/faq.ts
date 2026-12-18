@@ -33,7 +33,7 @@ export const faqItems: FaqItem[] = [
     id: 'program-sala-vs-clase',
     question: 'Care este diferența dintre programul sălii de fitness și orarul claselor?',
     answer:
-      'Zona de fitness (aparate și greutăți) este deschisă Luni–Vineri 06:00–22:00 și Sâmbătă–Duminică 08:00–20:00. Clasele de grup au loc după orarul fix săptămânal (08:10 dimineața și 16:30–20:30 seara în timpul săptămânii, plus sâmbătă la 08:30).',
+      'Zona de fitness (aparate și greutăți) este deschisă Luni–Vineri 07:00–22:00 și Sâmbătă 07:00–17:00 (Duminică închis). Clasele de grup au loc după orarul fix săptămânal (08:10 dimineața și 16:30–20:30 seara în timpul săptămânii, plus sâmbătă la 08:30).',
   },
   {
     id: 'elevi-studenti',

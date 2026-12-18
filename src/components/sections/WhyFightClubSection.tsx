@@ -16,9 +16,6 @@ export default function WhyFightClubSection() {
     <section id="avantaje" ref={ref} className="py-20 bg-dark border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mx-auto text-center mb-14">
-          <p className="text-gold text-sm font-bold uppercase tracking-widest mb-2">
-            De ce FightClub Galați
-          </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white leading-tight">
             Confort, aer curat și <span className="text-gold">antrenamente reale</span>
           </h2>

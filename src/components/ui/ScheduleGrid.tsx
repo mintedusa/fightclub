@@ -72,13 +72,13 @@ export default function ScheduleGrid() {
       <div className="bg-dark border border-white/10 rounded-2xl p-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
-            <p className="text-gold text-xs font-bold uppercase tracking-widest">
+            <p className="text-gold text-xs font-bold uppercase">
               Astăzi ({DAY_LABEL_MAP[todayKey]})
             </p>
             <h3 className="text-white text-lg font-bold mt-0.5">
               {todayClasses.length > 0
                 ? 'Clase programate azi — apasă pe o oră pentru detalii'
-                : 'Duminică nu sunt clase de grup (zona de fitness este deschisă 08:00–20:00)'}
+                : 'Duminică sala este închisă (program fitness: L–V 07:00–22:00, S 07:00–17:00)'}
             </h3>
           </div>
           <Link
@@ -174,7 +174,7 @@ export default function ScheduleGrid() {
                         {isSunday ? (
                           rowIdx === Math.floor(activeSlots.length / 2) ? (
                             <div className="text-center text-white/50 text-xs font-medium px-1">
-                              Fără clase
+                              Închis
                             </div>
                           ) : null
                         ) : cls && color && entry ? (
@@ -225,7 +225,7 @@ export default function ScheduleGrid() {
 
         {activeDay === 'duminica' ? (
           <div className="text-center text-white/75 py-10 px-4 rounded-xl bg-dark border border-white/10 text-sm">
-            Duminică nu sunt clase de grup. Zona de fitness este deschisă între 08:00 și 20:00.
+            Duminică sala este închisă. Programul de fitness este Luni–Vineri 07:00–22:00 și Sâmbătă 07:00–17:00.
           </div>
         ) : (
           <MobileDayList
@@ -247,7 +247,7 @@ export default function ScheduleGrid() {
         </div>
         <p>
           Clasele de la <strong className="text-emerald-400">16:30</strong> sunt dedicate începătorilor.
-          Zona de fitness este deschisă zilnic (L–V 06:00–22:00, S–D 08:00–20:00).
+          Zona de fitness este deschisă L–V 07:00–22:00 și Sâmbătă 07:00–17:00 (Duminică închis).
         </p>
       </div>
 
@@ -259,7 +259,7 @@ export default function ScheduleGrid() {
       >
         {selected && (
           <div className="space-y-4">
-            <p className="text-gold text-xs font-bold uppercase tracking-widest">
+            <p className="text-gold text-xs font-bold uppercase">
               {DAY_LABEL_MAP[selected.entry.day]} · {selected.entry.startTime}–{selected.entry.endTime}
             </p>
             <h2 id="schedule-dialog-title" className="text-3xl font-black text-white">

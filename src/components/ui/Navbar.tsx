@@ -198,12 +198,12 @@ export default function Navbar() {
           {mobileOpen ? (
             <span className="flex items-center gap-2">
               <X className="w-5 h-5" />
-              <span className="text-xs font-bold tracking-widest uppercase">Închide</span>
+              <span className="text-xs font-bold uppercase">Închide</span>
             </span>
           ) : (
             <span className="flex items-center gap-2.5">
               <HamburgerIcon />
-              <span className="text-xs font-bold tracking-widest uppercase">Meniu</span>
+              <span className="text-xs font-bold uppercase">Meniu</span>
             </span>
           )}
         </button>
