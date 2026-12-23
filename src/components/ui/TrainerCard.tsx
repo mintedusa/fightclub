@@ -21,15 +21,19 @@ function FacebookIcon({ className }: { className?: string }) {
 
 interface TrainerCardProps {
   trainer: Trainer;
+  /** Primii doi antrenori ocupă jumătate de rând pe desktop. */
+  large?: boolean;
 }
 
-export default function TrainerCard({ trainer }: TrainerCardProps) {
+export default function TrainerCard({ trainer, large = false }: TrainerCardProps) {
   const [showBio, setShowBio] = useState(false);
 
   return (
-    <article className="bg-surface-2 rounded-2xl overflow-hidden border border-white/10 flex flex-col w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+    <article className={`bg-surface rounded-xl overflow-hidden border border-white/10 ${
+        large ? 'lg:col-span-3' : 'lg:col-span-2'
+      }`}>
       {!showBio ? (
-        <div className="relative h-80 overflow-hidden">
+        <div className={`relative overflow-hidden h-80 ${large ? 'lg:h-[28rem]' : ''}`}>
           <img
             src={trainer.avatar}
             alt={`${trainer.name} — ${trainer.specialty}`}
@@ -40,32 +44,32 @@ export default function TrainerCard({ trainer }: TrainerCardProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-5">
-            <h3 className="text-white font-bold text-xl">{trainer.name}</h3>
-            <p className="text-gold text-sm font-semibold mt-0.5">{trainer.specialty}</p>
+            <h3 className="text-white font-medium text-xl">{trainer.name}</h3>
+            <p className="text-white/75 text-sm mt-0.5">{trainer.specialty}</p>
             <button
               type="button"
               onClick={() => setShowBio(true)}
               aria-expanded={showBio}
-              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-gold transition-colors"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-white/90 hover:text-gold transition-colors"
             >
-              <span>Vezi specializări & bio</span>
+              <span>Despre</span>
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
       ) : (
-        <div className="h-80 p-6 flex flex-col justify-between bg-surface-2">
+        <div className={`p-6 flex flex-col justify-between min-h-80 ${large ? 'lg:min-h-[28rem]' : ''}`}>
           <div>
             <div className="flex items-start justify-between gap-2 mb-2">
               <div>
-                <h3 className="text-white font-bold text-xl">{trainer.name}</h3>
-                <p className="text-gold text-sm font-semibold">{trainer.specialty}</p>
+                <h3 className="text-white font-medium text-xl">{trainer.name}</h3>
+                <p className="text-white/75 text-sm">{trainer.specialty}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowBio(false)}
                 aria-label={`Înapoi la fotografia lui ${trainer.name}`}
-                className="text-white/75 hover:text-gold text-xs font-semibold shrink-0 py-1 px-2 rounded border border-white/15"
+                className="text-white/75 hover:text-gold text-xs font-medium shrink-0 py-1 px-2 rounded border border-white/15"
               >
                 Foto
               </button>
@@ -81,9 +85,9 @@ export default function TrainerCard({ trainer }: TrainerCardProps) {
               {trainer.id === 'ionut-cocos' && (
                 <Link
                   to="/antrenament-personal-kinetoterapie"
-                  className="text-gold text-xs font-bold hover:underline"
+                  className="text-gold text-xs font-medium hover:underline"
                 >
-                  Antrenament 1-la-1 & Kineto →
+                  Antrenament 1-la-1 & Kineto
                 </Link>
               )}
               <div className="flex gap-3 ml-auto">

@@ -1,45 +1,26 @@
-import { Wind, QrCode, Dumbbell, Clock } from 'lucide-react';
 import { CLUB_ADVANTAGES } from '../../data/clubInfo';
-import { useScrollAnimation } from '../../hooks/useScrollAnimation';
-
-const iconMap = {
-  'aer-purificat': Wind,
-  'acces-inteligent': QrCode,
-  'aparatura-noua': Dumbbell,
-  'incepatori-1630': Clock,
-} as const;
 
 export default function WhyFightClubSection() {
-  const ref = useScrollAnimation<HTMLElement>();
-
   return (
-    <section id="avantaje" ref={ref} className="py-20 bg-dark border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mx-auto text-center mb-14">
-          <h2 className="text-3xl sm:text-5xl font-black text-white leading-tight">
-            Confort, aer curat și <span className="text-gold">antrenamente reale</span>
+    <section id="avantaje" className="py-20 lg:py-24 bg-dark">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
+        <div>
+          <h2 className="text-4xl sm:text-5xl leading-tight font-medium text-white leading-tight text-balance">
+            Aer curat și loc să te miști
           </h2>
-          <p className="text-white/75 text-base leading-relaxed mt-4">
-            Indiferent dacă vii prima dată la sală sau cauți clase intense de grup,
-            găsești un spațiu aerisit, bine organizat și instructori care te ghidează constant.
+          <p className="text-white/75 leading-relaxed mt-4 max-w-md">
+            Un studio pentru clase, o zonă separată de fitness și antrenori care îți corectează execuția.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CLUB_ADVANTAGES.map((adv) => {
-            const Icon = iconMap[adv.id];
-            return (
-              <article
-                key={adv.id}
-                className="bg-surface rounded-2xl p-6 border border-white/10 flex flex-col gap-3"
-              >
-                <Icon className="w-7 h-7 text-gold shrink-0" aria-hidden="true" />
-                <h3 className="text-white text-xl font-bold leading-snug">{adv.title}</h3>
-                <p className="text-white/75 text-sm leading-relaxed">{adv.description}</p>
-              </article>
-            );
-          })}
-        </div>
+        <dl className="border-y border-white/10 divide-y divide-white/10">
+          {CLUB_ADVANTAGES.map((adv) => (
+            <div key={adv.id} className="py-5 grid sm:grid-cols-[2fr_3fr] gap-1 sm:gap-8">
+              <dt className="text-white text-lg font-medium leading-snug">{adv.title}</dt>
+              <dd className="text-white/75 text-sm leading-relaxed">{adv.description}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

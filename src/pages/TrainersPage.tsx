@@ -12,29 +12,29 @@ export default function TrainersPage() {
         path="/traineri"
       />
 
-      <div className="pt-32 pb-12 bg-surface text-center px-4">
-        <h1 className="text-4xl sm:text-5xl font-black text-white">
-          Trainerii <span className="text-gold">Noștri</span>
+      <div className="pt-32 pb-12 max-w-7xl mx-auto px-4 sm:px-6">
+        <h1 className="text-4xl sm:text-5xl leading-tight font-medium text-white">
+          Antrenorii
         </h1>
-        <p className="text-white/75 mt-4 max-w-lg mx-auto text-sm sm:text-base leading-relaxed">
+        <p className="text-white/75 mt-4 max-w-xl text-sm sm:text-base leading-relaxed">
           Instructori certificați și kinetoterapeut dedicați progresului tău.
         </p>
       </div>
 
-      <div className="bg-dark py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-wrap justify-center gap-6">
-            {trainers.map((trainer) => (
-              <TrainerCard key={trainer.id} trainer={trainer} />
+      <div className="pt-4 pb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+            {trainers.map((trainer, i) => (
+              <TrainerCard key={trainer.id} trainer={trainer} large={i < 2} />
             ))}
           </div>
 
-          <div className="text-center mt-12">
+          <div className="mt-10">
             <Link
               to="/antrenament-personal-kinetoterapie"
-              className="inline-block bg-gold text-dark font-bold text-sm px-6 py-3.5 rounded-xl hover:bg-gold-dark transition-colors"
+              className="inline-block bg-gold text-dark font-medium text-sm px-6 py-3.5 rounded-lg hover:bg-gold-dark transition-colors"
             >
-              Află despre Antrenament Personal & Kinetoterapie →
+              Află despre Antrenament Personal & Kinetoterapie
             </Link>
           </div>
         </div>

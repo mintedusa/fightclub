@@ -15,17 +15,16 @@ export default function ClassesSection() {
   return (
     <section id="clase" className="py-20 bg-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div ref={titleRef} className="text-center mb-12 max-w-2xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-black text-white">
-            Clase & <span className="text-gold">Programe</span>
+        <div ref={titleRef} className="mb-12 max-w-2xl">
+          <h2 className="text-4xl sm:text-5xl leading-tight font-medium text-white">
+            Unsprezece clase, de la Pilates la Mortal Kombat
           </h2>
           <p className="text-white/75 mt-4 leading-relaxed">
-            Alege din cele 11 programe săptămânale conduse de instructori dedicați —
-            de la clase blânde de inițiere la 16:30 până la sesiuni intense cardio și forță.
+            Dacă ești la început, vino de luni până vineri la 16:30. Restul claselor de seară sunt pentru intermediari și avansați.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {initial.map((cls) => (
             <ClassCard key={cls.id} gymClass={cls} />
           ))}
@@ -34,25 +33,25 @@ export default function ClassesSection() {
             rest.map((cls) => <ClassCard key={cls.id} gymClass={cls} />)}
         </div>
 
-        <div className="text-center mt-10 flex flex-wrap justify-center gap-4">
+        <div className="mt-8 flex flex-wrap gap-3">
           {!showAll && (
             <button
               type="button"
               onClick={() => setShowAll(true)}
-              className="bg-gold text-dark font-bold px-8 py-3 rounded-xl hover:bg-gold-dark transition-colors"
+              className="bg-surface-2 text-white font-medium px-5 py-3 rounded-lg hover:bg-white/15 transition-colors"
             >
               Arată toate cele {classes.length} clase
             </button>
           )}
           <Link
             to="/clase"
-            className={`inline-block font-bold px-8 py-3 rounded-xl transition-colors ${
+            className={`inline-block font-medium px-5 py-3 rounded-lg transition-colors ${
               showAll
-                ? 'bg-gold text-dark hover:bg-gold-dark'
-                : 'border border-gold/60 text-gold hover:bg-gold hover:text-dark'
+                ? 'bg-surface-2 text-white hover:bg-white/15'
+                : 'text-white/75 hover:text-white'
             }`}
           >
-            Filtrează după nivel →
+            Filtrează după nivel
           </Link>
         </div>
       </div>

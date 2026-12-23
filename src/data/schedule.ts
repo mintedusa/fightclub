@@ -62,10 +62,10 @@ export const scheduleEntries: ScheduleEntry[] = [
 ];
 
 export const categoryColors: Record<ScheduleCategory, string> = {
-  Lupte:      '#EF4444',
-  Cardio:     '#3B82F6',
-  Funcțional: '#22C55E',
-  Wellness:   '#A855F7',
+  Lupte:      '#c9695a',
+  Cardio:     '#d9905f',
+  Funcțional: '#86ab98',
+  Wellness:   '#a8b4c8',
 };
 
 export const activeCategoryColors = Object.fromEntries(

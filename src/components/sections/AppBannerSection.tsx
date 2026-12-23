@@ -29,7 +29,7 @@ export default function AppBannerSection() {
   const ref = useScrollAnimation<HTMLElement>();
 
   return (
-    <section ref={ref} className="py-12 bg-surface border-y border-white/10">
+    <section ref={ref} className="py-16 bg-dark border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
@@ -39,14 +39,14 @@ export default function AppBannerSection() {
               width={64}
               height={64}
               loading="lazy"
-              className="w-16 h-16 rounded-2xl object-contain shrink-0"
+              className="w-16 h-16 rounded-xl object-contain shrink-0"
             />
             <div>
-              <h2 className="text-white font-bold text-lg sm:text-xl leading-tight">
+              <h2 className="text-white font-medium text-lg sm:text-xl leading-tight">
                 Rezervi clasele și intri în sală cu telefonul
               </h2>
               <p className="text-white/75 text-sm mt-1">
-                Vezi abonamentul activ, orarul săptămânal și îți rezervi locul la clasă cu un tap.
+                În aplicația GMA vezi abonamentul, orarul și îți rezervi locul la clasă.
               </p>
             </div>
           </div>
@@ -58,10 +58,10 @@ export default function AppBannerSection() {
               rel="noopener noreferrer"
               aria-label="Descarcă GMA din App Store"
               onClick={() => trackEvent('gma_download_click', { store: 'app_store', location: 'banner' })}
-              className="flex items-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-gold/50 text-white px-4 py-3 rounded-xl transition-colors"
+              className="flex items-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-gold/50 text-white px-4 py-3 rounded-lg transition-colors"
             >
               <div className="flex flex-col gap-0.5">
-                <span className="text-[10px] text-white/70 leading-none">Disponibil pe</span>
+                <span className="text-xs text-white/70 leading-none">Disponibil pe</span>
                 <AppStoreIcon />
               </div>
             </a>
@@ -72,12 +72,12 @@ export default function AppBannerSection() {
               rel="noopener noreferrer"
               aria-label="Descarcă GMA din Google Play"
               onClick={() => trackEvent('gma_download_click', { store: 'google_play', location: 'banner' })}
-              className="flex items-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-gold/50 text-white px-4 py-3 rounded-xl transition-colors"
+              className="flex items-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-gold/50 text-white px-4 py-3 rounded-lg transition-colors"
             >
               <GooglePlayIcon />
               <div className="text-left leading-tight">
-                <span className="block text-[10px] text-white/70">Disponibil pe</span>
-                <span className="text-sm font-semibold">Google Play</span>
+                <span className="block text-xs text-white/70">Disponibil pe</span>
+                <span className="text-sm font-medium">Google Play</span>
               </div>
             </a>
           </div>
@@ -86,9 +86,9 @@ export default function AppBannerSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t border-white/10">
           {GMA_STEPS.map((item) => (
             <div key={item.step} className="flex items-start gap-3">
-              <span className="text-gold font-black text-lg leading-none pt-0.5">{item.step}</span>
+              <span className="text-white/60 font-medium text-lg leading-none pt-0.5">{Number(item.step)}</span>
               <div>
-                <h3 className="text-white font-semibold text-sm">{item.title}</h3>
+                <h3 className="text-white font-medium text-sm">{item.title}</h3>
                 <p className="text-white/70 text-xs leading-relaxed mt-1">{item.description}</p>
               </div>
             </div>

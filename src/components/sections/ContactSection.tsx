@@ -133,15 +133,15 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
   };
 
   const inputClass =
-    'w-full bg-surface-2 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/45 text-base focus:outline-none focus:border-gold transition-colors min-h-[48px]';
+    'w-full bg-surface border border-white/15 rounded-lg px-4 py-3 text-white placeholder-white/45 text-base focus:outline-none focus:border-gold transition-colors min-h-[48px]';
 
   return (
-    <section id="contact" className="py-20 bg-surface">
+    <section id="contact" className="py-20 bg-dark border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {!hideHeader && (
-          <div ref={titleRef} className="text-center mb-12 max-w-2xl mx-auto">
-            <h2 className="text-4xl sm:text-5xl font-black text-white">
-              Hai la <span className="text-gold">FightClub</span>
+          <div ref={titleRef} className="mb-12 max-w-2xl">
+            <h2 className="text-4xl sm:text-5xl leading-tight font-medium text-white">
+              Vino pe Strada Saturn 34
             </h2>
             <p className="text-white/75 text-base mt-3 leading-relaxed">
               Scrie-ne pe WhatsApp pentru răspuns rapid, sună-ne sau completează formularul de mai jos.
@@ -151,12 +151,12 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
-            <div className="bg-dark/60 border border-emerald-500/30 rounded-2xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-dark/60 border border-white/10 rounded-xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                <p className="text-gold text-xs font-medium">
                   Cel mai rapid răspuns
                 </p>
-                <p className="text-white font-semibold text-sm mt-0.5">
+                <p className="text-white font-medium text-sm mt-0.5">
                   Ai o întrebare despre clase sau abonamente?
                 </p>
               </div>
@@ -169,7 +169,7 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { location: 'contact_section' })}
-                className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-2 bg-surface-2 hover:bg-white/15 text-white font-medium text-sm px-5 py-3 rounded-lg transition-colors shrink-0"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Scrie pe WhatsApp</span>
@@ -184,7 +184,7 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
               className="space-y-5"
             >
               <div>
-                <label htmlFor={`${formId}-name`} className="block text-white text-sm font-semibold mb-1.5">
+                <label htmlFor={`${formId}-name`} className="block text-white text-sm font-medium mb-1.5">
                   Nume complet <span className="text-gold" aria-hidden="true">*</span>
                 </label>
                 <input
@@ -210,7 +210,7 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor={`${formId}-email`} className="block text-white text-sm font-semibold mb-1.5">
+                  <label htmlFor={`${formId}-email`} className="block text-white text-sm font-medium mb-1.5">
                     Email <span className="text-gold" aria-hidden="true">*</span>
                   </label>
                   <input
@@ -238,7 +238,7 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
                 </div>
 
                 <div>
-                  <label htmlFor={`${formId}-phone`} className="block text-white text-sm font-semibold mb-1.5">
+                  <label htmlFor={`${formId}-phone`} className="block text-white text-sm font-medium mb-1.5">
                     Telefon (opțional)
                   </label>
                   <input
@@ -254,7 +254,7 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
               </div>
 
               <div>
-                <label htmlFor={`${formId}-interest`} className="block text-white text-sm font-semibold mb-1.5">
+                <label htmlFor={`${formId}-interest`} className="block text-white text-sm font-medium mb-1.5">
                   Ce te interesează? (opțional)
                 </label>
                 <select
@@ -277,7 +277,7 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
               </div>
 
               <div>
-                <label htmlFor={`${formId}-msg`} className="block text-white text-sm font-semibold mb-1.5">
+                <label htmlFor={`${formId}-msg`} className="block text-white text-sm font-medium mb-1.5">
                   Mesajul tău <span className="text-gold" aria-hidden="true">*</span>
                 </label>
                 <textarea
@@ -303,9 +303,9 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gold text-dark font-bold py-3.5 rounded-xl hover:bg-gold-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px]"
+                className="w-full bg-gold text-dark font-medium py-3.5 rounded-lg hover:bg-gold-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px]"
               >
-                {loading ? 'Se trimite...' : 'Trimite Mesaj'}
+                {loading ? 'Se trimite...' : 'Trimite mesajul'}
               </button>
 
               <p role="status" aria-live="polite" className="text-xs text-white/80 min-h-[1rem]">
@@ -315,19 +315,19 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
           </div>
 
           <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-dark/50 rounded-2xl p-5 border border-white/10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-dark/50 rounded-xl p-5 border border-white/10">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-gold mt-0.5 shrink-0" aria-hidden="true" />
+                <MapPin className="w-5 h-5 text-white/60 mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="text-white text-xs font-bold uppercase tracking-wider">Adresă</p>
+                  <p className="text-white text-xs font-medium">Adresă</p>
                   <p className="text-white/80 text-sm mt-0.5">{CLUB_INFO.address}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-gold mt-0.5 shrink-0" aria-hidden="true" />
+                <Phone className="w-5 h-5 text-white/60 mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="text-white text-xs font-bold uppercase tracking-wider">Telefon</p>
+                  <p className="text-white text-xs font-medium">Telefon</p>
                   <a
                     href={CLUB_INFO.phoneHref}
                     onClick={() => trackEvent('phone_click', { location: 'contact_section' })}
@@ -339,9 +339,9 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-gold mt-0.5 shrink-0" aria-hidden="true" />
+                <Mail className="w-5 h-5 text-white/60 mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="text-white text-xs font-bold uppercase tracking-wider">Email</p>
+                  <p className="text-white text-xs font-medium">Email</p>
                   <a
                     href={`mailto:${CLUB_INFO.email}`}
                     className="text-white/80 hover:text-gold text-sm mt-0.5 block transition-colors break-all"
@@ -352,22 +352,23 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-gold mt-0.5 shrink-0" aria-hidden="true" />
+                <Clock className="w-5 h-5 text-white/60 mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="text-white text-xs font-bold uppercase tracking-wider">Program Fitness</p>
+                  <p className="text-white text-xs font-medium">Program Fitness</p>
                   <p className="text-white/80 text-sm mt-0.5">{CLUB_INFO.hoursSummary}</p>
                 </div>
               </div>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 h-64 lg:h-80 bg-dark">
+            <div className="relative rounded-xl overflow-hidden border border-white/10 h-64 lg:h-80 bg-dark">
               <iframe
                 src={CLUB_INFO.maps.embedUrl}
                 width="100%"
                 height="100%"
                 className="w-full h-full block border-0"
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
                 title="Locația FightClub Galați — Strada Saturn 34"
               />
             </div>
@@ -377,18 +378,18 @@ export default function ContactSection({ hideHeader = false }: ContactSectionPro
                 href={CLUB_INFO.maps.placeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-dark hover:bg-surface-2 border border-white/15 hover:border-gold/50 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 bg-dark hover:bg-surface-2 border border-white/15 hover:border-gold/50 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-colors"
               >
-                <ExternalLink className="w-4 h-4 text-gold" aria-hidden="true" />
+                <ExternalLink className="w-4 h-4 text-white/60" aria-hidden="true" />
                 <span>Deschide în Google Maps</span>
               </a>
               <a
                 href={CLUB_INFO.maps.wazeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-dark hover:bg-surface-2 border border-white/15 hover:border-gold/50 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 bg-dark hover:bg-surface-2 border border-white/15 hover:border-gold/50 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-colors"
               >
-                <Navigation className="w-4 h-4 text-gold" aria-hidden="true" />
+                <Navigation className="w-4 h-4 text-white/60" aria-hidden="true" />
                 <span>Navighează cu Waze</span>
               </a>
             </div>

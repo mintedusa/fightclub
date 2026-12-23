@@ -11,7 +11,6 @@ import {
   Tag,
   Film,
   BookOpen,
-  Star,
 } from 'lucide-react';
 import type { NavItem } from '../../types';
 import { CLUB_INFO } from '../../data/clubInfo';
@@ -57,12 +56,8 @@ const cardVariants: Variants = {
 };
 
 const glassStyle: React.CSSProperties = {
-  background:
-    'linear-gradient(160deg, rgba(16, 24, 34, 0.82) 0%, rgba(10, 15, 22, 0.76) 100%)',
-  backdropFilter: 'blur(24px) saturate(180%)',
-  WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-  border: '1px solid rgba(255,255,255,0.18)',
-  boxShadow: '0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18)',
+  background: 'rgba(10, 14, 19, 0.88)',
+  border: '1px solid rgba(243, 241, 236, 0.1)',
 };
 
 export default function Navbar() {
@@ -134,7 +129,7 @@ export default function Navbar() {
                   to={item.href}
                   end={item.href === '/'}
                   className={({ isActive }) =>
-                    `text-[14px] lg:text-[15px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap ${
+                    `text-[14px] lg:text-[15px] font-medium transition-colors whitespace-nowrap ${
                       isActive
                         ? 'text-gold'
                         : 'text-white/85 hover:text-white'
@@ -151,9 +146,9 @@ export default function Navbar() {
         <Link
           to="/experience"
           onClick={() => trackEvent('nav_experience_click', { location: 'header_desktop' })}
-          className="shrink-0 text-sm font-bold px-5 py-3 rounded-full transition-colors duration-200 bg-gold text-dark hover:bg-gold-dark whitespace-nowrap shadow-lg"
+          className="shrink-0 text-sm font-medium px-5 py-3 rounded-full transition-colors duration-200 bg-gold text-dark hover:bg-gold-dark whitespace-nowrap"
         >
-          7 Zile — 59 RON
+          7 zile, 59 RON
         </Link>
       </div>
 
@@ -198,12 +193,12 @@ export default function Navbar() {
           {mobileOpen ? (
             <span className="flex items-center gap-2">
               <X className="w-5 h-5" />
-              <span className="text-xs font-bold uppercase">Închide</span>
+              <span className="text-xs font-medium">Închide</span>
             </span>
           ) : (
             <span className="flex items-center gap-2.5">
               <HamburgerIcon />
-              <span className="text-xs font-bold uppercase">Meniu</span>
+              <span className="text-xs font-medium">Meniu</span>
             </span>
           )}
         </button>
@@ -236,10 +231,10 @@ export default function Navbar() {
                       initial="hidden"
                       animate="visible"
                       onClick={() => handleNav(href)}
-                      className="rounded-2xl p-4 text-left flex items-center gap-3 bg-surface border border-white/10 active:scale-[0.98] transition-transform"
+                      className="rounded-xl p-4 text-left flex items-center gap-3 bg-surface border border-white/10 active:scale-[0.98] transition-transform"
                     >
-                      <Icon className="w-5 h-5 text-gold shrink-0" strokeWidth={1.8} />
-                      <span className="text-white text-base font-bold">{label}</span>
+                      <Icon className="w-5 h-5 text-white/60 shrink-0" strokeWidth={1.8} />
+                      <span className="text-white text-base font-medium">{label}</span>
                     </motion.button>
                   ))}
                 </nav>
@@ -247,9 +242,9 @@ export default function Navbar() {
                 <Link
                   to="/experience"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full text-center text-base font-bold py-4 rounded-2xl bg-gold text-dark hover:bg-gold-dark transition-colors"
+                  className="w-full text-center text-base font-medium py-4 rounded-xl bg-gold text-dark hover:bg-gold-dark transition-colors"
                 >
-                  Încearcă 7 Zile Experience — 59 RON
+                  Încearcă 7 zile cu 59 RON
                 </Link>
 
                 <a
@@ -257,22 +252,15 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-2xl flex items-center justify-center gap-3 px-5 py-4 bg-surface border border-white/10 text-white hover:border-gold/40 transition-colors"
+                  className="rounded-xl flex items-center justify-center gap-3 px-5 py-4 bg-surface border border-white/10 text-white hover:border-gold/40 transition-colors"
                 >
-                  <div className="flex items-center gap-1 text-gold" aria-hidden="true">
-                    <Star className="w-4 h-4 fill-gold" />
-                    <Star className="w-4 h-4 fill-gold" />
-                    <Star className="w-4 h-4 fill-gold" />
-                    <Star className="w-4 h-4 fill-gold" />
-                    <Star className="w-4 h-4 fill-gold" />
-                  </div>
-                  <span className="text-sm font-semibold">Lasă-ne o recenzie pe Google</span>
+                  <span className="text-sm font-medium">Lasă-ne o recenzie pe Google</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={() => handleNav('/contact')}
-                  className="w-full text-center text-base font-bold py-4 rounded-2xl border border-gold/40 text-gold bg-surface/60 hover:bg-surface transition-colors mt-auto"
+                  className="w-full text-center text-base font-medium py-4 rounded-xl border border-gold/40 text-gold bg-surface/60 hover:bg-surface transition-colors mt-auto"
                 >
                   Contact & Hartă (Str. Saturn 34)
                 </button>

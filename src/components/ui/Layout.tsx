@@ -25,7 +25,7 @@ export default function Layout() {
     <>
       <a
         href="#main-content"
-        className="visually-hidden fixed top-3 left-3 z-[400] bg-gold text-dark font-bold px-4 py-2 rounded-lg text-sm shadow-lg"
+        className="visually-hidden fixed top-3 left-3 z-[400] bg-gold text-dark font-medium px-4 py-2 rounded-lg text-sm"
       >
         Sari la conținut
       </a>

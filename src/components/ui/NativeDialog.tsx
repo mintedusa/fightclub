@@ -92,7 +92,7 @@ export default function NativeDialog({
       {...dialogProps}
       className={`m-auto bg-transparent p-0 max-w-lg w-[calc(100%-2rem)] text-white open:flex open:flex-col ${className}`}
     >
-      <div className="relative bg-surface border border-white/15 rounded-2xl p-6 sm:p-8 shadow-2xl w-full">
+      <div className="relative bg-surface border border-white/15 rounded-xl p-6 sm:p-8 w-full">
         <button
           type="button"
           onClick={onClose}

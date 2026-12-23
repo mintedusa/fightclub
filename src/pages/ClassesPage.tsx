@@ -32,23 +32,23 @@ export default function ClassesPage() {
         path="/clase"
       />
 
-      <div className="pt-32 pb-10 bg-surface text-center px-4">
-        <h1 className="text-4xl sm:text-5xl font-black text-white">
-          Clase & <span className="text-gold">Programe</span>
+      <div className="pt-32 pb-10 max-w-7xl mx-auto px-4 sm:px-6">
+        <h1 className="text-4xl sm:text-5xl leading-tight font-medium text-white">
+          Clase de grup
         </h1>
-        <p className="text-white/75 mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        <p className="text-white/75 mt-4 max-w-xl text-sm sm:text-base leading-relaxed">
           Clase de grup pentru începători (zilnic la 16:30) și avansați, conduse de instructori certificați.
         </p>
       </div>
 
-      <div className="bg-surface pb-10 flex flex-wrap justify-center gap-2.5 px-4">
+      <div className="max-w-7xl mx-auto pb-2 flex flex-wrap gap-2 px-4 sm:px-6">
         {filters.map((f) => (
           <button
             key={f}
             type="button"
             onClick={() => setActive(f)}
             aria-pressed={active === f}
-            className={`px-5 py-2.5 rounded-full text-sm font-semibold border transition-colors ${
+            className={`px-5 py-2.5 rounded-lg text-sm font-medium border transition-colors ${
               active === f
                 ? 'bg-gold text-dark border-gold'
                 : 'border-white/20 text-white/75 hover:border-gold hover:text-gold'
@@ -59,7 +59,7 @@ export default function ClassesPage() {
         ))}
       </div>
 
-      <div className="bg-dark py-14">
+      <div className="bg-dark pt-8 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((cls) => (

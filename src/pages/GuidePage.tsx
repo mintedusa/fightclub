@@ -12,11 +12,11 @@ export default function GuidePage() {
         path="/ghid"
       />
 
-      <div className="pt-32 pb-12 bg-surface text-center px-4">
-        <h1 className="text-4xl sm:text-5xl font-black text-white">
-          Resurse <span className="text-gold">Fitness Galați</span>
+      <div className="pt-32 pb-12 max-w-7xl mx-auto px-4 sm:px-6">
+        <h1 className="text-4xl sm:text-5xl leading-tight font-medium text-white">
+          Resurse Fitness Galați
         </h1>
-        <p className="text-white/75 mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        <p className="text-white/75 mt-4 max-w-xl text-sm sm:text-base leading-relaxed">
           Sfaturi practice despre clase de grup, tonifiere, Pilates și antrenament sigur direct de la echipa noastră.
         </p>
       </div>
@@ -26,17 +26,17 @@ export default function GuidePage() {
           {guideArticles.map((article) => (
             <article
               key={article.slug}
-              className="bg-surface border border-white/10 hover:border-gold/40 rounded-2xl p-6 flex flex-col justify-between gap-5 transition-colors"
+              className="bg-surface border border-white/10 hover:border-gold/40 rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs text-gold font-bold uppercase tracking-wider mb-2">
+                <div className="flex items-center justify-between gap-2 text-xs text-white/60 font-medium mb-2">
                   <span>{article.category}</span>
                   <span className="inline-flex items-center gap-1 text-white/60 font-medium normal-case">
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     {article.readTime}
                   </span>
                 </div>
-                <h2 className="text-white text-xl font-bold leading-snug mb-3">
+                <h2 className="text-white text-xl font-medium leading-snug mb-3">
                   <Link to={`/ghid/${article.slug}`} className="hover:text-gold transition-colors">
                     {article.title}
                   </Link>
@@ -48,7 +48,7 @@ export default function GuidePage() {
                 <span className="text-xs text-white/65">{article.authorName}</span>
                 <Link
                   to={`/ghid/${article.slug}`}
-                  className="inline-flex items-center gap-1.5 text-gold text-sm font-semibold hover:underline"
+                  className="inline-flex items-center gap-1.5 text-gold text-sm font-medium hover:underline"
                 >
                   <span>Citește</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

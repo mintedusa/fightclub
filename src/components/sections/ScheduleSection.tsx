@@ -6,25 +6,25 @@ export default function ScheduleSection() {
   const titleRef = useScrollAnimation<HTMLDivElement>();
 
   return (
-    <section className="py-20 bg-surface">
+    <section className="py-20 bg-dark border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div ref={titleRef} className="text-center mb-12 max-w-2xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-black text-white mb-4">
-            Orar <span className="text-gold">Clase</span>
+        <div ref={titleRef} className="mb-12 max-w-2xl">
+          <h2 className="text-4xl sm:text-5xl leading-tight font-medium text-white mb-4">
+            Orarul săptămânii
           </h2>
           <p className="text-white/75 text-base leading-relaxed">
-            Programul săptămânal al claselor de grup (Luni–Sâmbătă). Apasă pe orice clasă pentru detalii.
+            Clase de luni până sâmbătă. Apasă pe o clasă ca să vezi ce presupune și ce să aduci.
           </p>
         </div>
 
-        <ScheduleGrid />
+        <ScheduleGrid hideToday />
 
-        <div className="text-center mt-10">
+        <div className="mt-8">
           <Link
             to="/orar"
-            className="inline-block border border-gold/60 text-gold font-bold px-6 py-3 rounded-xl hover:bg-gold hover:text-dark transition-colors"
+            className="inline-block bg-surface-2 text-white font-medium px-5 py-3 rounded-lg hover:bg-white/15 transition-colors"
           >
-            Vezi pagina dedicată de orar →
+            Deschide orarul complet
           </Link>
         </div>
       </div>

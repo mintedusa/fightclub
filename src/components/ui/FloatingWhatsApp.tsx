@@ -1,4 +1,4 @@
-import { MessageCircle } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 import { getWhatsAppUrl } from '../../data/clubInfo';
 import { trackEvent } from '../../lib/analytics';
 
@@ -10,9 +10,9 @@ export default function FloatingWhatsApp() {
       rel="noopener noreferrer"
       aria-label="Scrie-ne pe WhatsApp"
       onClick={() => trackEvent('whatsapp_click', { location: 'floating_desktop' })}
-      className="hidden md:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-3 rounded-full shadow-xl transition-colors"
+      className="hidden md:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2.5 bg-whatsapp hover:bg-whatsapp/90 text-[#fff] font-medium text-sm px-4 py-3 rounded-full transition-colors"
     >
-      <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+      <WhatsAppIcon className="w-5 h-5 shrink-0" />
       <span>WhatsApp</span>
     </a>
   );

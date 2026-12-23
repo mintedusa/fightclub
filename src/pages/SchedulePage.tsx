@@ -10,16 +10,16 @@ export default function SchedulePage() {
         path="/orar"
       />
 
-      <div className="pt-32 pb-12 bg-surface text-center px-4">
-        <h1 className="text-4xl sm:text-5xl font-black text-white mb-4">
-          Orar <span className="text-gold">Săptămânal</span>
+      <div className="pt-32 pb-12 max-w-7xl mx-auto px-4 sm:px-6">
+        <h1 className="text-4xl sm:text-5xl leading-tight font-medium text-white mb-4">
+          Orarul claselor
         </h1>
-        <p className="text-white/75 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+        <p className="text-white/75 text-base sm:text-lg max-w-xl leading-relaxed">
           Clasele de grup de luni până sâmbătă. Zona de fitness este deschisă L–V 07:00–22:00 și Sâmbătă 07:00–17:00 (Duminică închis).
         </p>
       </div>
 
-      <div className="py-16 bg-surface">
+      <div className="pt-4 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <ScheduleGrid />
         </div>

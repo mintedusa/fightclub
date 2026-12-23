@@ -16,23 +16,27 @@ export default function FaqSection({ limit, hideHeader = false }: FaqSectionProp
 
   return (
     <section ref={ref} className="py-20 bg-dark border-t border-white/10">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <div
+        className={`max-w-7xl mx-auto px-4 sm:px-6 ${
+          hideHeader ? '' : 'lg:grid lg:grid-cols-[1fr_2fr] lg:gap-x-16'
+        }`}
+      >
         {!hideHeader && (
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-5xl font-black text-white">
-              Tot ce vrei să știi <span className="text-gold">înainte să vii</span>
+          <div className="mb-10">
+            <h2 className="text-3xl sm:text-5xl leading-tight font-medium text-white">
+              Înainte să vii
             </h2>
           </div>
         )}
 
-        <div className="space-y-3">
+        <div className="border-y border-white/10 divide-y divide-white/10">
           {items.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
             return (
               <div
                 key={item.id}
-                className="bg-surface border border-white/10 rounded-2xl overflow-hidden"
+                className="overflow-hidden"
               >
                 <h3 className="m-0">
                   <button
@@ -40,11 +44,11 @@ export default function FaqSection({ limit, hideHeader = false }: FaqSectionProp
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenId(isOpen ? null : item.id)}
-                    className="w-full flex items-center justify-between gap-4 p-5 text-left text-white font-bold text-base hover:text-gold transition-colors"
+                    className="w-full flex items-center justify-between gap-4 py-5 text-left text-white font-medium text-base hover:text-gold transition-colors"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-gold shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-white/60 shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -52,7 +56,7 @@ export default function FaqSection({ limit, hideHeader = false }: FaqSectionProp
                   </button>
                 </h3>
                 {isOpen && (
-                  <div id={panelId} className="px-5 pb-5 text-white/80 text-sm leading-relaxed">
+                  <div id={panelId} className="pb-6 max-w-2xl text-white/80 text-sm leading-relaxed">
                     {item.answer}
                   </div>
                 )}
@@ -62,12 +66,12 @@ export default function FaqSection({ limit, hideHeader = false }: FaqSectionProp
         </div>
 
         {limit && faqItems.length > limit && (
-          <div className="text-center mt-8">
+          <div className="mt-6 lg:col-start-2">
             <Link
               to="/intrebari-frecvente"
-              className="text-gold text-sm font-semibold hover:underline"
+              className="text-gold text-sm font-medium hover:underline"
             >
-              Vezi toate întrebările frecvente ({faqItems.length}) →
+              Vezi toate întrebările frecvente ({faqItems.length})
             </Link>
           </div>
         )}

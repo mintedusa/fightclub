@@ -18,7 +18,7 @@ export const CLUB_INFO = {
   },
   maps: {
     embedUrl:
-      'https://www.openstreetmap.org/export/embed.html?bbox=28.0244%2C45.4192%2C28.0324%2C45.4242&layer=mapnik&marker=45.4216877%2C28.0284345',
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2800.387588551961!2d28.0284345!3d45.4216877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b6dee7c95eb2b9%3A0x648dd10277a8c124!2sFight%20club%20Gala%C8%9Bi!5e0!3m2!1sro!2suk!4v1798023993353!5m2!1sro!2suk',
     placeUrl:
       'https://www.google.com/maps/search/?api=1&query=Fight+club+Galati&query_place_id=ChIJubJeyefetkARJMGodwLRjWQ',
     wazeUrl: 'https://waze.com/ul?ll=45.4216877,28.0284345&navigate=yes',

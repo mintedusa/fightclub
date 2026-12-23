@@ -7,30 +7,29 @@ export default function TrainersSection() {
   const titleRef = useScrollAnimation<HTMLDivElement>();
 
   return (
-    <section className="py-20 bg-surface">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div ref={titleRef} className="text-center mb-12 max-w-2xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-black text-white">
-            Trainerii <span className="text-gold">Noștri</span>
+    <section className="py-20 bg-dark border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div ref={titleRef} className="mb-12 max-w-2xl">
+          <h2 className="text-4xl sm:text-5xl leading-tight font-medium text-white">
+            Cine te antrenează
           </h2>
           <p className="text-white/75 mt-4 leading-relaxed">
-            Instructori certificați și kinetoterapeut dedicați rezultatelor tale.
-            Apasă pe „Vezi specializări & bio” pe orice card pentru detalii.
+            Narcisa Dorin a fondat sala și conduce clasele. Ionuț Cocoș e kinetoterapeut și lucrează 1 la 1.
           </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6">
-          {trainers.map((trainer) => (
-            <TrainerCard key={trainer.id} trainer={trainer} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+          {trainers.map((trainer, i) => (
+            <TrainerCard key={trainer.id} trainer={trainer} large={i < 2} />
           ))}
         </div>
 
-        <div className="text-center mt-10">
+        <div className="mt-8">
           <Link
             to="/antrenament-personal-kinetoterapie"
-            className="inline-block border border-gold/50 text-gold text-sm font-semibold px-6 py-3 rounded-xl hover:bg-gold hover:text-dark transition-colors"
+            className="inline-block bg-surface-2 text-white font-medium px-5 py-3 rounded-lg hover:bg-white/15 transition-colors"
           >
-            Cauți antrenament 1-la-1 sau recuperare kineto? →
+            Antrenament personal și kinetoterapie
           </Link>
         </div>
       </div>

@@ -132,7 +132,7 @@ export default function PlanRecommender() {
   const rec = computeRecommendation(goal, horizon, frequency);
 
   const btnCls = (active: boolean) =>
-    `px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors text-left ${
+    `px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium border transition-colors text-left ${
       active
         ? 'bg-gold text-dark border-gold'
         : 'bg-dark/60 text-white/80 border-white/15 hover:border-gold/50 hover:text-white'
@@ -142,7 +142,7 @@ export default function PlanRecommender() {
     <section aria-label="Calculator recomandare abonament" className="py-12 bg-surface border-y border-white/10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-8">
-          <h2 className="text-2xl sm:text-3xl font-black text-white">
+          <h2 className="text-2xl sm:text-3xl font-medium text-white">
             Nu știi ce plan ți se potrivește? Află în 10 secunde
           </h2>
         </div>
@@ -150,7 +150,7 @@ export default function PlanRecommender() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <p className="text-white text-sm font-semibold mb-2.5">1. Ce vrei să faci la sală?</p>
+              <p className="text-white text-sm font-medium mb-2.5">1. Ce vrei să faci la sală?</p>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => setGoal('test')} className={btnCls(goal === 'test')}>
                   Vreau doar să testez prima dată
@@ -172,7 +172,7 @@ export default function PlanRecommender() {
 
             {goal === 'classes' && horizon === '1m' && (
               <div>
-                <p className="text-white text-sm font-semibold mb-2.5">2. Cât de des poți ajunge?</p>
+                <p className="text-white text-sm font-medium mb-2.5">2. Cât de des poți ajunge?</p>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" onClick={() => setFrequency('2x')} className={btnCls(frequency === '2x')}>
                     2 ori / săptămână
@@ -189,7 +189,7 @@ export default function PlanRecommender() {
 
             {(goal === 'fitness' || goal === 'classes' || goal === 'both') && (
               <div>
-                <p className="text-white text-sm font-semibold mb-2.5">
+                <p className="text-white text-sm font-medium mb-2.5">
                   {goal === 'classes' && horizon === '1m' ? '3.' : '2.'} Pe ce durată preferi?
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -210,12 +210,12 @@ export default function PlanRecommender() {
             )}
           </div>
 
-          <div className="lg:col-span-5 bg-dark rounded-2xl p-6 border border-gold/40 space-y-4">
-            <h3 className="text-white text-2xl font-black leading-snug">{rec.title}</h3>
-            <p className="text-gold text-sm font-semibold">{rec.subtitle}</p>
+          <div className="lg:col-span-5 bg-dark rounded-xl p-6 border border-gold/40 space-y-4">
+            <h3 className="text-white text-2xl font-medium leading-snug">{rec.title}</h3>
+            <p className="text-gold text-sm font-medium">{rec.subtitle}</p>
             <p className="text-white/75 text-sm leading-relaxed">{rec.reason}</p>
             {rec.savings && (
-              <p className="text-emerald-400 text-xs font-bold">{rec.savings}</p>
+              <p className="text-gold text-xs font-medium">{rec.savings}</p>
             )}
 
             <div className="pt-2 flex flex-wrap gap-3">
@@ -224,16 +224,16 @@ export default function PlanRecommender() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('recommender_whatsapp_click', { plan: rec.planSlug })}
-                className="inline-flex items-center gap-2 bg-gold text-dark font-bold text-sm px-5 py-3 rounded-xl hover:bg-gold-dark transition-colors"
+                className="inline-flex items-center gap-2 bg-gold text-dark font-medium text-sm px-5 py-3 rounded-lg hover:bg-gold-dark transition-colors"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Rezervă pe WhatsApp</span>
               </a>
               <Link
                 to={`/contact?plan=${encodeURIComponent(rec.planSlug)}`}
-                className="inline-flex items-center text-white/85 hover:text-gold text-sm font-semibold px-3 py-3"
+                className="inline-flex items-center text-white/85 hover:text-gold text-sm font-medium px-3 py-3"
               >
-                Formular contact →
+                Formular contact
               </Link>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Star, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { CLUB_INFO, getWhatsAppUrl } from '../../data/clubInfo';
 import { classes } from '../../data/classes';
 import { trackEvent } from '../../lib/analytics';
@@ -37,15 +37,10 @@ const navLinks = [
 export default function Footer() {
   return (
     <>
-      <div className="bg-surface border-t border-white/10 py-8 px-4">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div className="bg-dark border-t border-white/10 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
-            <div className="flex items-center justify-center sm:justify-start gap-1 mb-1.5" aria-hidden="true">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 text-gold fill-gold" />
-              ))}
-            </div>
-            <p className="text-white font-semibold text-base">
+            <p className="text-white font-medium text-base">
               Te antrenezi deja la FightClub Galați?
             </p>
             <p className="text-white/75 text-sm">
@@ -57,7 +52,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('google_review_click', { location: 'footer_banner' })}
-            className="inline-flex items-center gap-2 bg-gold text-dark font-bold text-sm px-6 py-3 rounded-xl hover:bg-gold-dark transition-colors shrink-0"
+            className="inline-flex items-center gap-2 bg-surface-2 text-white font-medium text-sm px-5 py-3 rounded-lg hover:bg-white/15 transition-colors shrink-0"
           >
             Lasă o recenzie pe Google
             <ExternalLink className="w-4 h-4" />
@@ -65,7 +60,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <footer className="bg-dark border-t-2 border-gold pt-14 pb-28 md:pb-8">
+      <footer className="bg-dark border-t border-white/10 pt-14 pb-28 md:pb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <div>
@@ -100,7 +95,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">
+              <h4 className="text-white font-medium mb-4 text-sm">
                 Navigare
               </h4>
               <ul className="space-y-2">
@@ -118,7 +113,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">
+              <h4 className="text-white font-medium mb-4 text-sm">
                 Clase
               </h4>
               <ul className="space-y-2">
@@ -136,7 +131,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">
+              <h4 className="text-white font-medium mb-4 text-sm">
                 Contact
               </h4>
               <ul className="space-y-2.5 text-white/75 text-sm mb-5">
@@ -174,9 +169,9 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent('whatsapp_click', { location: 'footer' })}
-                    className="text-gold font-semibold hover:underline"
+                    className="text-gold font-medium hover:underline"
                   >
-                    Scrie-ne pe WhatsApp →
+                    Scrie-ne pe WhatsApp
                   </a>
                 </li>
               </ul>

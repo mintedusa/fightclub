@@ -10,7 +10,7 @@ export default function StarRating({ rating }: StarRatingProps) {
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
-          className={`w-4 h-4 ${i < rating ? 'text-gold fill-gold' : 'text-muted'}`}
+          className={`w-4 h-4 ${i < rating ? 'text-gold fill-white/60' : 'text-muted'}`}
         />
       ))}
     </div>

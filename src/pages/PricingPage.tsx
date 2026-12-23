@@ -11,11 +11,11 @@ export default function PricingPage() {
         path="/preturi"
       />
 
-      <div className="pt-32 pb-10 bg-surface text-center px-4">
-        <h1 className="text-4xl sm:text-5xl font-black text-white">
-          Prețuri & <span className="text-gold">Abonamente</span>
+      <div className="pt-32 pb-10 max-w-7xl mx-auto px-4 sm:px-6">
+        <h1 className="text-4xl sm:text-5xl leading-tight font-medium text-white">
+          Prețuri și abonamente
         </h1>
-        <p className="text-white/75 mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        <p className="text-white/75 mt-4 max-w-xl text-sm sm:text-base leading-relaxed">
           Fără taxe ascunse. Abonamentele se activează direct la recepție (Strada Saturn 34) sau prin WhatsApp.
         </p>
       </div>

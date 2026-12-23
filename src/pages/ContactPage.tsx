@@ -10,11 +10,11 @@ export default function ContactPage() {
         path="/contact"
       />
 
-      <div className="pt-32 pb-8 bg-surface text-center px-4">
-        <h1 className="text-4xl sm:text-5xl font-black text-white">
-          Hai la <span className="text-gold">FightClub Galați</span>
+      <div className="pt-32 pb-8 max-w-7xl mx-auto px-4 sm:px-6">
+        <h1 className="text-4xl sm:text-5xl leading-tight font-medium text-white">
+          Hai la FightClub Galați
         </h1>
-        <p className="text-white/75 mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        <p className="text-white/75 mt-4 max-w-xl text-sm sm:text-base leading-relaxed">
           Strada Saturn 34, Galați · Tel: 0752 960 301 · L–V 07:00–22:00, S 07:00–17:00 (Duminică închis)
         </p>
       </div>

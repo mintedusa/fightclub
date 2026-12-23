@@ -27,11 +27,11 @@ export default function FaqPage() {
         jsonLd={faqSchema}
       />
 
-      <div className="pt-32 pb-12 bg-surface text-center px-4">
-        <h1 className="text-4xl sm:text-5xl font-black text-white">
-          Întrebări <span className="text-gold">Frecvente</span>
+      <div className="pt-32 pb-12 max-w-7xl mx-auto px-4 sm:px-6">
+        <h1 className="text-4xl sm:text-5xl leading-tight font-medium text-white">
+          Întrebări Frecvente
         </h1>
-        <p className="text-white/75 mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        <p className="text-white/75 mt-4 max-w-xl text-sm sm:text-base leading-relaxed">
           Tot ce trebuie să știi înainte de primul antrenament la FightClub Galați.
         </p>
       </div>
@@ -39,19 +39,19 @@ export default function FaqPage() {
       <FaqSection hideHeader />
 
       <div className="bg-surface py-12 px-4 text-center">
-        <p className="text-white font-semibold mb-4">Mai ai o întrebare care nu este în listă?</p>
+        <p className="text-white font-medium mb-4">Mai ai o întrebare care nu este în listă?</p>
         <div className="flex flex-wrap justify-center gap-3">
           <a
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-gold text-dark font-bold text-sm px-6 py-3 rounded-xl hover:bg-gold-dark transition-colors"
+            className="bg-gold text-dark font-medium text-sm px-6 py-3 rounded-lg hover:bg-gold-dark transition-colors"
           >
             Întreabă pe WhatsApp
           </a>
           <Link
             to="/contact"
-            className="border border-white/25 hover:border-gold text-white hover:text-gold font-semibold text-sm px-6 py-3 rounded-xl transition-colors"
+            className="border border-white/25 hover:border-gold text-white hover:text-gold font-medium text-sm px-6 py-3 rounded-lg transition-colors"
           >
             Mergi la Contact
           </Link>

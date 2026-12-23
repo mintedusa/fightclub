@@ -51,13 +51,13 @@ export default function CookieBanner() {
           transition={{ duration: 0.35, ease: 'easeOut' }}
           className="fixed bottom-24 left-4 right-4 md:bottom-6 md:left-6 md:right-auto md:max-w-sm z-[70]"
         >
-          <div className="bg-surface border border-white/15 rounded-2xl p-5 shadow-2xl">
+          <div className="bg-surface border border-white/15 rounded-xl p-5">
             <div className="flex items-start gap-3 mb-4">
               <div className="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center shrink-0 mt-0.5">
-                <Cookie className="w-4 h-4 text-gold" />
+                <Cookie className="w-4 h-4 text-white/60" />
               </div>
               <div className="flex-1">
-                <p className="text-white font-semibold text-sm mb-1">Cookie-uri & Statistici</p>
+                <p className="text-white font-medium text-sm mb-1">Cookie-uri & Statistici</p>
                 <p className="text-white/75 text-xs leading-relaxed">
                   Folosim stocare esențială pentru preferințe și, cu acordul tău, Google Analytics anonim.{' '}
                   <Link to="/politica-confidentialitate" className="text-gold underline hover:text-white">
@@ -78,14 +78,14 @@ export default function CookieBanner() {
               <button
                 type="button"
                 onClick={accept}
-                className="flex-1 bg-gold hover:bg-gold-dark text-dark font-bold text-xs py-2.5 rounded-xl transition-colors"
+                className="flex-1 bg-gold hover:bg-gold-dark text-dark font-medium text-xs py-2.5 rounded-lg transition-colors"
               >
                 Accept
               </button>
               <button
                 type="button"
                 onClick={decline}
-                className="flex-1 border border-white/20 hover:border-gold/50 text-white/80 hover:text-white font-semibold text-xs py-2.5 rounded-xl transition-colors"
+                className="flex-1 border border-white/20 hover:border-gold/50 text-white/80 hover:text-white font-medium text-xs py-2.5 rounded-lg transition-colors"
               >
                 Doar esențiale
               </button>
